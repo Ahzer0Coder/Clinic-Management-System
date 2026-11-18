@@ -7,22 +7,24 @@
         FlowDirection="LeftToRight" Background="#0E766D">
     <Grid>
 
-        <TabControl x:Name="Body" SelectionChanged="Reports_SelectionChanged" Background="White"  >
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Patients" Header="المرضى" Background="#0E766D" Height="45" Width="100"  Margin="25,-1,-25,1" Foreground="White">
+        <TabControl x:Name="Body" SelectionChanged="Reports_SelectionChanged" Background="#FFF1F7F7"  BorderThickness="0"  Padding="0"
+ >
+            <TabItem Style="{DynamicResource RoundTab}" x:Name="Patients" Header="المرضى" Background="#0E766D" Height="45" Width="100"   Foreground="White">
                 <v:PatientsView Background="White"/>
             </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Appointments" Header="المواعيد" Background="#0E766D" Height="45" Width="100"  Margin="50,-1,-50,1" AutomationProperties.IsOffscreenBehavior="Onscreen" Foreground="White">
+            <TabItem Style="{DynamicResource RoundTab}" x:Name="Appointments" Header="المواعيد" Background="#0E766D" Height="45" Width="100"  AutomationProperties.IsOffscreenBehavior="Onscreen" Foreground="White">
                 <v:AppointmentsView Background="White" />
             </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Reception"  Header="الاستقبال" Background="#0E766D" IsSelected="True" Height="45" Width="100"  Margin="75,-1,-75,1" FontFamily="Garamond" Foreground="White">
-                <v:ReceptionView  Background="White" FontSize="12" FontWeight="Normal" Margin="-6,0,6,0" />
+            <TabItem Style="{DynamicResource RoundTab}" x:Name="Reception"  Header="الاستقبال" Background="#0E766D" IsSelected="True" Height="45" Width="100"  FontFamily="Garamond" Foreground="White">
+                <v:ReceptionView  Background="#FFF1F7F7" FontSize="12" FontWeight="Normal" Height="713" Loaded="ReceptionView_Loaded" />
             </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Doctor" Header="الطبيب" Background="#0E766D" Height="45" Width="100"  Margin="105,-1,-105,1" Foreground="White">
+            <TabItem Style="{DynamicResource RoundTab}" x:Name="Doctor" Header="الطبيب" Background="#0E766D" Height="45" Width="100"  Foreground="White">
                 <v:DoctorView Background="White"  />
             </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Reports" Header="التقارير" Background="#0E766D  " Height="45" Margin="135,-1,-185,1" Foreground="White">
+            <TabItem Style="{DynamicResource RoundTab}" x:Name="Reports" Header="التقارير" Background="#0E766D  " Height="45" Foreground="White">
                 <v:ReportsView Background="White"/>
             </TabItem>
+
 
 
         </TabControl>
