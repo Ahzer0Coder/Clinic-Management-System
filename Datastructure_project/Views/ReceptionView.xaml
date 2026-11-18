@@ -5,8 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Datastructure_project.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="730" d:DesignWidth="1200">
     <Grid Background="#FFF1F7F7">
-            
+        <Grid HorizontalAlignment="Left" Height="678" Margin="24,0,0,0" VerticalAlignment="Center" Width="788" Background="White">
+            <DataGrid d:ItemsSource="{d:SampleData ItemCount=5}"/>
+        </Grid>
+        <Grid HorizontalAlignment="Left" Height="397" Margin="832,26,0,0" VerticalAlignment="Top" Width="338" Background="White"/>
+        <Grid HorizontalAlignment="Left" Height="174" Margin="832,458,0,0" VerticalAlignment="Top" Width="102" Background="White"/>
+        <Grid HorizontalAlignment="Left" Height="176" Margin="956,456,0,0" VerticalAlignment="Top" Width="101" Background="White"/>
+        <Grid HorizontalAlignment="Left" Height="176" Margin="1076,456,0,0" VerticalAlignment="Top" Width="94" Background="White"/>
+
     </Grid>
 </UserControl>

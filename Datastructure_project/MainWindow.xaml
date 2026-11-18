@@ -15,7 +15,7 @@
                 <v:AppointmentsView Background="White" />
             </TabItem>
             <TabItem Style="{DynamicResource RoundTab}" x:Name="Reception"  Header="الاستقبال" Background="#0E766D" IsSelected="True" Height="45" Width="100"  Margin="75,-1,-75,1" FontFamily="Garamond" Foreground="White">
-                <v:ReceptionView  Background="White" FontSize="12" FontWeight="Normal" />
+                <v:ReceptionView  Background="White" FontSize="12" FontWeight="Normal" Margin="-6,0,6,0" />
             </TabItem>
             <TabItem Style="{DynamicResource RoundTab}" x:Name="Doctor" Header="الطبيب" Background="#0E766D" Height="45" Width="100"  Margin="105,-1,-105,1" Foreground="White">
                 <v:DoctorView Background="White"  />
