@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:Datastructure_project.Views"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
+    <Grid Background="#FFF1F7F7">
             
     </Grid>
 </UserControl>

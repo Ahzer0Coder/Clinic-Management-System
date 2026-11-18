@@ -21,5 +21,10 @@ namespace Datastructure_project
         {
             InitializeComponent();
         }
+
+        private void Reports_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }

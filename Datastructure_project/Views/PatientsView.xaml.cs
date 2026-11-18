@@ -18,9 +18,9 @@ namespace Datastructure_project.Views
     /// <summary>
     /// Interaction logic for UserControl1.xaml
     /// </summary>
-    public partial class UserControl1 : UserControl
+    public partial class PatientsView : UserControl
     {
-        public UserControl1()
+        public PatientsView()
         {
             InitializeComponent();
         }
