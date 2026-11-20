@@ -5,27 +5,134 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Datastructure_project.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="730" d:DesignWidth="1199" Foreground="{x:Null}">
-    <TabControl Background="Transparent" BorderBrush="Transparent" Foreground="Transparent" OpacityMask="Black">
-        <Grid x:Name="Body"  Background="#FFF1F7F7" OpacityMask="Black">
-            <Grid HorizontalAlignment="Left" Height="678" Margin="24,0,0,0" VerticalAlignment="Center" Width="788" Background="White"/>
-            <Grid HorizontalAlignment="Left" Height="397" Margin="832,26,0,0" VerticalAlignment="Top" Width="338" Background="White">
-                <Label x:Name="LabLogin" Content="تسجيل وصول مريض" HorizontalAlignment="Left" Margin="152,7,0,0" VerticalAlignment="Top" FontFamily="Microsoft YaHei UI" FontSize="18" FontWeight="Bold" Height="38" Width="178"/>
-                <Label Content="الرقم القومي" HorizontalAlignment="Left" Margin="247,49,0,0" VerticalAlignment="Top" FontWeight="Bold" Foreground="#FF393D46" Width="73"/>
-                <Button Style="{DynamicResource btnRound}" x:Name="butSreach" Content="البحث" HorizontalAlignment="Left" Margin="13,83,0,0" VerticalAlignment="Top" Height="39" Width="67"/>
-                <Border BorderThickness="1" Height="45" Margin="13,140,13,0" VerticalAlignment="Top" Background="#FFF1F7F7"/>
-                <TextBox Style="{DynamicResource Textboxround}" x:Name="SearchBox" Text="" Height="41" FontSize="15" FontFamily="Book Antiqua" FontWeight="Bold" TextWrapping="Wrap" TextAlignment="Center" SelectionOpacity="0.5" Cursor="AppStarting" Margin="85,84,13,272"/>
+             d:DesignHeight="730" d:DesignWidth="1199">
+    <Grid x:Name="Body" Background="#FFF1F7F7">
 
-                <RadioButton Content="طارئ" HorizontalAlignment="Left" Margin="46,203,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.888,0.468"/>
-                <RadioButton Content="محجوز" HorizontalAlignment="Right" Margin="0,203,135,0" VerticalAlignment="Top" OpacityMask="#FFFF3A3A"/>
-                <RadioButton Content="عادي" HorizontalAlignment="Left" Margin="247,203,0,0" VerticalAlignment="Top"/>
+        <Border Background="White" CornerRadius="16" Margin="24,20,0,20"
+                HorizontalAlignment="Left" Width="788" Padding="20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
 
+                </Grid.RowDefinitions>
+
+
+                <TextBlock Grid.Row="0" Text="طابور الانتظار (حسب الأولوية)" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+                <Border Grid.Row="1" Background="#FFF1F7F7" CornerRadius="10" Padding="10,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="50"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="90"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="#" Foreground="#FF465665"/>
+                        <TextBlock Grid.Column="1" Text="الاسم" Foreground="#FF465665"/>
+                        <TextBlock Grid.Column="2" Text="الأولوية" Foreground="#FF465665" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="وقت الوصول" Foreground="#FF465665" HorizontalAlignment="Center"/>
+                        <TextBlock Grid.Column="4" Text="الانتظار" Foreground="#FF465665" HorizontalAlignment="Center"/>
+                    </Grid>
+                </Border>
+
+
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Margin="0,8,0,8">
+                    <ItemsControl x:Name="QueueList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="RowBorder" BorderBrush="#FFE5ECEC"
+                                        BorderThickness="0,0,0,1" Padding="10,12" CornerRadius="8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="50"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="120"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="90"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{Binding Rank}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="16" VerticalAlignment="Center"/>
+
+
+                                        <Border Grid.Column="2" x:Name="Badge" CornerRadius="14"
+                                                Padding="14,4" HorizontalAlignment="Center"
+                                                Background="#FFDFF7E6">
+                                            <TextBlock x:Name="BadgeText" Text="{Binding Priority}"
+                                                       Foreground="#FF1B7F3B" FontWeight="SemiBold"/>
+                                        </Border>
+
+                                        <TextBlock Grid.Column="3" Text="{Binding ArrivalText}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="4" Text="{Binding WaitText}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+
+
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Priority}" Value="طارئ">
+                                        <Setter TargetName="RowBorder" Property="Background" Value="#FFFFEEEE"/>
+                                        <Setter TargetName="Badge" Property="Background" Value="#FFFAD4D4"/>
+                                        <Setter TargetName="BadgeText" Property="Foreground" Value="#FFB42318"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Priority}" Value="محجوز">
+                                        <Setter TargetName="Badge" Property="Background" Value="#FFFDEFC3"/>
+                                        <Setter TargetName="BadgeText" Property="Foreground" Value="#FF8A5A00"/>
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+
+                <StackPanel Grid.Row="3" Orientation="Horizontal">
+                    <Button x:Name="btnNext" Content="استدعاء التالي" Style="{DynamicResource btnRound}"
+                            Width="180" Height="55" Background="#FF0E766D" Foreground="White" FontWeight="Bold"/>
+                    <Button x:Name="btnUndo" Content="تراجع عن آخر عملية" Style="{DynamicResource btnRound}"
+                            Width="179" Height="55" Margin="12,0,0,0" Background="White"
+                            Foreground="#FF0E766D" FontWeight="Bold" BorderBrush="#FF8E9A8C"/>
+                </StackPanel>
             </Grid>
-            <Grid HorizontalAlignment="Left" Height="174" Margin="832,458,0,0" VerticalAlignment="Top" Width="102" Background="White"/>
-            <Grid HorizontalAlignment="Left" Height="176" Margin="956,456,0,0" VerticalAlignment="Top" Width="101" Background="White"/>
-            <Grid HorizontalAlignment="Left" Height="176" Margin="1076,456,0,0" VerticalAlignment="Top" Width="94" Background="White"/>
+        </Border>
 
+        <Grid HorizontalAlignment="Left" Height="339" Margin="832,20,0,0" VerticalAlignment="Top" Width="338" Background="White">
+            <Label x:Name="LabLogin" Content="تسجيل وصول مريض" HorizontalAlignment="Left" Margin="152,7,0,0" VerticalAlignment="Top" FontFamily="Microsoft YaHei UI" FontSize="18" FontWeight="Bold" Height="38" Width="178"/>
+            <Label Content="الرقم القومي" HorizontalAlignment="Left" Margin="247,49,0,0" VerticalAlignment="Top" FontWeight="Bold" Foreground="#FF465665" Width="73"/>
+            <Button Style="{DynamicResource btnRound}" x:Name="butSreach" Content="البحث" HorizontalAlignment="Left" Margin="13,83,0,0" VerticalAlignment="Top" Height="39" Width="67"/>
+            <Border BorderThickness="1" Height="45" Margin="13,140,13,0" VerticalAlignment="Top" Background="#FFF1F7F7"/>
+
+            <RadioButton Content="طارئ" HorizontalAlignment="Left" Margin="40,221,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.888,0.468" Background="White"/>
+            <RadioButton Content="محجوز" HorizontalAlignment="Right" Margin="0,221,141,0" VerticalAlignment="Top" OpacityMask="#FFFF3A3A"/>
+            <RadioButton Content="عادي" HorizontalAlignment="Left" Margin="241,221,0,0" VerticalAlignment="Top"/>
+            <Label Content="الاوليه" HorizontalAlignment="Left" Margin="284,190,0,0" VerticalAlignment="Top"/>
+            <Button Style="{DynamicResource btnRound}" Content="تسجيل الوصول" HorizontalAlignment="Left" Height="40" Margin="25,260,0,0" VerticalAlignment="Top" Width="295" Background="#FF0E766D" Foreground="White" FontWeight="Bold"/>
+            <TextBox Style="{DynamicResource txtboxRound}" HorizontalAlignment="Left" Height="39" Margin="89,83,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="231" BorderBrush="#FF668462" TextChanged="TextBox_TextChanged"/>
         </Grid>
-    </TabControl>
 
+
+        <Grid HorizontalAlignment="Left" Height="174" Margin="832,387,0,0" VerticalAlignment="Top" Width="102" Background="White">
+            <Label Content="متوسط" HorizontalAlignment="Left" Margin="45,4,0,0" VerticalAlignment="Top" Foreground="#FF465665"/>
+            <Label Content="الانتظار" HorizontalAlignment="Left" Margin="45,23,0,0" VerticalAlignment="Top" Foreground="#FF465665"/>
+            <Label Content="    " HorizontalAlignment="Center" Margin="0,98,0,0" VerticalAlignment="Top" Background="#FFF30909"/>
+        </Grid>
+
+
+        <Grid HorizontalAlignment="Left" Height="176" Margin="950,385,0,0" VerticalAlignment="Top" Width="102" Background="White">
+            <Label Content="حالات طارئه" HorizontalAlignment="Left" Margin="29,6,0,0" VerticalAlignment="Top" Foreground="#FF465665"/>
+            <Label Content="    " HorizontalAlignment="Left" Margin="41,105,0,0" VerticalAlignment="Top" Background="Red"/>
+        </Grid>
+
+
+        <Grid HorizontalAlignment="Left" Height="176" Margin="1076,385,0,0" VerticalAlignment="Top" Width="94" Background="White">
+            <Label Content="في الانتظار" HorizontalAlignment="Left" Margin="26,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.172,0.578" Foreground="#FF465665"/>
+            <Label Content="     " HorizontalAlignment="Left" Margin="41,107,0,0" VerticalAlignment="Top" Background="#FFFD2B2B"/>
+        </Grid>
+
+    </Grid>
 </UserControl>
