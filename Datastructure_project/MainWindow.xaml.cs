@@ -26,5 +26,10 @@ namespace Datastructure_project
         {
 
         }
+
+        private void ReceptionView_Loaded(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
