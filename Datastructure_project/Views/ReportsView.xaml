@@ -5,8 +5,22 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:Datastructure_project.Views"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Background="#FFF1F7F7">
+             d:DesignHeight="730" d:DesignWidth="1199">
+    <Grid Background="#FFF1F7F7" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="Red"/>
+        <Border Grid.Row="1" Background="Orange"/>
+        <Border Grid.Row="2" Background="Purple"/>
+
+        <Border Grid.Row="0">
             
+        </Border>
+
     </Grid>
+    
 </UserControl>
