@@ -24,9 +24,6 @@
             <TabItem Style="{DynamicResource RoundTab}" x:Name="Reports" Header="التقارير" Background="#0E766D  " Height="45" Foreground="White">
                 <v:ReportsView Background="White"/>
             </TabItem>
-
-
-
         </TabControl>
         <Label Content="نظام إدارة العيادة" HorizontalAlignment="Left" Margin="1036,9,0,0" VerticalAlignment="Top" BorderBrush="White" Foreground="White" FontFamily="Tahoma" Width="144" FontSize="16" FontWeight="Bold"/>
     </Grid>
