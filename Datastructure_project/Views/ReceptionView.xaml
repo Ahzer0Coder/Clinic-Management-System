@@ -7,9 +7,13 @@
              mc:Ignorable="d" 
              d:DesignHeight="730" d:DesignWidth="1199">
     <Grid x:Name="Body" Background="#FFF1F7F7">
+      
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto" MinWidth="360"/>
+            </Grid.ColumnDefinitions>
 
-        <Border Background="White" CornerRadius="16" Margin="24,20,0,20"
-                HorizontalAlignment="Left" Width="788" Padding="20">
+        <Border Grid.Column="0" Background="White" CornerRadius="16" Margin="24,20,12,20" Padding="20">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -100,36 +104,39 @@
                 </StackPanel>
             </Grid>
         </Border>
+        <Border Grid.Column="1" Background="White" CornerRadius="12" Margin="0,20,24,20" Padding="10">
+            <Grid Background="White">
 
-        <Grid HorizontalAlignment="Left" Height="339" Margin="832,20,0,0" VerticalAlignment="Top" Width="338" Background="White">
-            <Label x:Name="LabLogin" Content="تسجيل وصول مريض" HorizontalAlignment="Left" Margin="152,7,0,0" VerticalAlignment="Top" FontFamily="Microsoft YaHei UI" FontSize="18" FontWeight="Bold" Height="38" Width="178"/>
-            <Label Content="الرقم القومي" HorizontalAlignment="Left" Margin="247,49,0,0" VerticalAlignment="Top" FontWeight="Bold" Foreground="#FF465665" Width="73"/>
-            <Button Style="{DynamicResource btnRound}" x:Name="butSreach" Content="البحث" HorizontalAlignment="Left" Margin="13,83,0,0" VerticalAlignment="Top" Height="39" Width="67"/>
+                <Label x:Name="LabLogin" Content="تسجيل وصول مريض" HorizontalAlignment="Left" Margin="152,7,0,0" VerticalAlignment="Top" FontFamily="Microsoft YaHei UI"  FontSize="13" FontWeight="Bold" Height="38" Width="178"/>
+            <Label Content="الرقم القومي" HorizontalAlignment="Left" Margin="247,49,0,0" VerticalAlignment="Top"  FontSize="10"  FontWeight="Bold" Foreground="#FF465665" Width="73"/>
+            <Button Style="{DynamicResource btnRound}" x:Name="butSreach" Content="البحث" HorizontalAlignment="Left" Margin="13,83,0,0" FontSize="10" VerticalAlignment="Top" Height="30" Width="50"/> 
             <Border BorderThickness="1" Height="45" Margin="13,140,13,0" VerticalAlignment="Top" Background="#FFF1F7F7"/>
 
-            <RadioButton Content="طارئ" HorizontalAlignment="Left" Margin="40,221,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.888,0.468" Background="White"/>
-            <RadioButton Content="محجوز" HorizontalAlignment="Right" Margin="0,221,141,0" VerticalAlignment="Top" OpacityMask="#FFFF3A3A"/>
-            <RadioButton Content="عادي" HorizontalAlignment="Left" Margin="241,221,0,0" VerticalAlignment="Top"/>
-            <Label Content="الاوليه" HorizontalAlignment="Left" Margin="284,190,0,0" VerticalAlignment="Top"/>
-            <Button Style="{DynamicResource btnRound}" Content="تسجيل الوصول" HorizontalAlignment="Left" Height="40" Margin="25,260,0,0" VerticalAlignment="Top" Width="295" Background="#FF0E766D" Foreground="White" FontWeight="Bold"/>
-            <TextBox Style="{DynamicResource txtboxRound}" HorizontalAlignment="Left" Height="39" Margin="89,83,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="231" BorderBrush="#FF668462" TextChanged="TextBox_TextChanged"/>
+            <RadioButton Content="طارئ" HorizontalAlignment="Left" Margin="40,221,0,0" VerticalAlignment="Top"  FontSize="10"  RenderTransformOrigin="0.888,0.468" Background="White"/>
+            <RadioButton Content="محجوز" HorizontalAlignment="Right" Margin="0,221,141,0" VerticalAlignment="Top"  FontSize="12"  OpacityMask="#FFFF3A3A"/>
+            <RadioButton Content="عادي" HorizontalAlignment="Left" Margin="241,221,0,0"  FontSize="12"  VerticalAlignment="Top"/>
+            <Label Content="الاوليه" HorizontalAlignment="Left" Margin="284,190,0,0"  FontSize="12"  VerticalAlignment="Top"/>
+            <Button Style="{DynamicResource btnRound}" Content="تسجيل الوصول" HorizontalAlignment="Left" Height="36" Margin="25,260,0,0" VerticalAlignment="Top"  FontSize="12"  Width="210" Background="#FF0E766D" Foreground="White" FontWeight="Bold"/>
+                <TextBox Style="{DynamicResource txtboxRound}" HorizontalAlignment="Left" Height="39" Margin="89,83,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="231" BorderBrush="#FF668462" TextChanged="TextBox_TextChanged" VerticalContentAlignment="Center"/>
         </Grid>
 
+        </Border>
 
-        <Grid HorizontalAlignment="Left" Height="174" Margin="832,387,0,0" VerticalAlignment="Top" Width="102" Background="White">
+
+        <Grid Visibility="Collapsed" HorizontalAlignment="Left" Height="174" Margin="832,387,0,0" VerticalAlignment="Top" Width="102" Background="White">
             <Label Content="متوسط" HorizontalAlignment="Left" Margin="45,4,0,0" VerticalAlignment="Top" Foreground="#FF465665"/>
             <Label Content="الانتظار" HorizontalAlignment="Left" Margin="45,23,0,0" VerticalAlignment="Top" Foreground="#FF465665"/>
             <Label Content="    " HorizontalAlignment="Center" Margin="0,98,0,0" VerticalAlignment="Top" Background="#FFF30909"/>
         </Grid>
 
 
-        <Grid HorizontalAlignment="Left" Height="176" Margin="950,385,0,0" VerticalAlignment="Top" Width="102" Background="White">
+        <Grid Visibility="Collapsed" HorizontalAlignment="Left" Height="176" Margin="950,385,0,0" VerticalAlignment="Top" Width="102" Background="White">
             <Label Content="حالات طارئه" HorizontalAlignment="Left" Margin="29,6,0,0" VerticalAlignment="Top" Foreground="#FF465665"/>
             <Label Content="    " HorizontalAlignment="Left" Margin="41,105,0,0" VerticalAlignment="Top" Background="Red"/>
         </Grid>
 
 
-        <Grid HorizontalAlignment="Left" Height="176" Margin="1076,385,0,0" VerticalAlignment="Top" Width="94" Background="White">
+        <Grid  Visibility="Collapsed" HorizontalAlignment="Left" Height="176" Margin="1076,385,0,0" VerticalAlignment="Top" Width="94" Background="White">
             <Label Content="في الانتظار" HorizontalAlignment="Left" Margin="26,10,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.172,0.578" Foreground="#FF465665"/>
             <Label Content="     " HorizontalAlignment="Left" Margin="41,107,0,0" VerticalAlignment="Top" Background="#FFFD2B2B"/>
         </Grid>
