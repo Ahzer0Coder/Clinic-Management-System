@@ -1,4 +1,4 @@
-﻿<Window x:Class="Datastructure_project.MainWindow"
+﻿<Window
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:v="clr-namespace:Datastructure_project.Views"
@@ -56,3 +56,4 @@
         </TabItem>
     </TabControl>
 </Window>
+
