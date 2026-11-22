@@ -1,35 +1,45 @@
-﻿
-using System.Text;
+﻿using Datastructure_project.Models;
+using Datastructure_project.Services;
+using Datastructure_project.Views;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Collections.Generic;
 
 namespace Datastructure_project
-{
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
+{   
+
     public partial class MainWindow : Window
     {
+        private readonly Dictionary<string, UserControl> _views = new();
+
         public MainWindow()
         {
             InitializeComponent();
+            Show("Reception");
+        }
+     
+
+        private void Nav_Checked(object sender, RoutedEventArgs e)
+        {
+            if (Host == null) return;
+            Show((string)((RadioButton)sender).Tag);
         }
 
-        private void Reports_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void Show(string key)
         {
-
-        }
-
-        private void ReceptionView_Loaded(object sender, RoutedEventArgs e)
-        {
-
+            if (!_views.TryGetValue(key, out var view))
+            {
+                view = key switch
+                {
+                    "Patients" => new PatientsView(),
+                    "Appointments" => new AppointmentsView(),
+                    "Doctor" => new DoctorView(),
+                    "Reports" => new ReportsView(),
+                    _ => new ReceptionView()
+                };
+                _views[key] = view;
+            }
+            Host.Content = view;
         }
     }
 }

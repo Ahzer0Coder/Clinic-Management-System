@@ -1,31 +1,36 @@
-﻿<Window
+<Window x:Class="Datastructure_project.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:v="clr-namespace:Datastructure_project.Views"
-        xmlns:av="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="av" x:Name="window" x:Class="Datastructure_project.MainWindow"
-        Title="نظام إدارة العيادة" Height="780" Width="1200"
-        FlowDirection="LeftToRight" Background="#0E766D">
+        Title="نظام إدارة العيادة"
+        Width="1280" Height="800" MinWidth="980" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        FlowDirection="RightToLeft"
+        FontFamily="Segoe UI, Tahoma"
+        Background="{StaticResource PageBg}">
     <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-        <TabControl x:Name="Body" SelectionChanged="Reports_SelectionChanged" Background="#FFF1F7F7"  BorderThickness="0"  Padding="0"
- >
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Patients" Header="المرضى" Background="#0E766D" Height="45" Width="100"   Foreground="White">
-                <v:PatientsView Background="White"/>
-            </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Appointments" Header="المواعيد" Background="#0E766D" Height="45" Width="100"  AutomationProperties.IsOffscreenBehavior="Onscreen" Foreground="White">
-                <v:AppointmentsView Background="White" />
-            </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Reception"  Header="الاستقبال" Background="#0E766D" IsSelected="True" Height="45" Width="100"  FontFamily="Garamond" Foreground="White">
-                <v:ReceptionView  Background="#FFF1F7F7" FontSize="12" FontWeight="Normal" Height="713" Loaded="ReceptionView_Loaded" />
-            </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Doctor" Header="الطبيب" Background="#0E766D" Height="45" Width="100"  Foreground="White">
-                <v:DoctorView Background="White"  />
-            </TabItem>
-            <TabItem Style="{DynamicResource RoundTab}" x:Name="Reports" Header="التقارير" Background="#0E766D  " Height="45" Foreground="White">
-                <v:ReportsView Background="White"/>
-            </TabItem>
-        </TabControl>
-        <Label Content="نظام إدارة العيادة" HorizontalAlignment="Left" Margin="1036,9,0,0" VerticalAlignment="Top" BorderBrush="White" Foreground="White" FontFamily="Tahoma" Width="144" FontSize="10" FontWeight="Bold"/>
+        <Border Background="{StaticResource Primary}" Padding="24,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="نظام إدارة العيادة" Foreground="White" FontSize="22" FontWeight="Bold"
+                   VerticalAlignment="Center" Margin="0,0,28,0"/>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <RadioButton GroupName="nav" Tag="Patients"     Content="المرضى"   Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
+                    <RadioButton GroupName="nav" Tag="Appointments" Content="المواعيد" Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
+                    <RadioButton GroupName="nav" Tag="Reception"    Content="الاستقبال" Style="{StaticResource NavButton}" Checked="Nav_Checked" IsChecked="True"/>
+                    <RadioButton GroupName="nav" Tag="Doctor"       Content="الطبيب"   Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
+                    <RadioButton GroupName="nav" Tag="Reports"      Content="التقارير" Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ContentControl x:Name="Host" Grid.Row="1" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
     </Grid>
 </Window>
-

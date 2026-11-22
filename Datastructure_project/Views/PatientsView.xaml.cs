@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Datastructure_project.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -23,6 +24,26 @@ namespace Datastructure_project.Views
         public PatientsView()
         {
             InitializeComponent();
+        }
+
+        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
+        }
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            var patient = new Patient
+            {
+                NationalId = NationalIdBox.Text.Trim(),
+                Name = NameBox.Text.Trim(),
+                Age = int.Parse(AgeBox.Text),
+                Phone = PhoneBox.Text.Trim()
+            };
+
+            App.Patients.AddPatient(patient);
+
+            PatientsGrid.ItemsSource = null;
+            PatientsGrid.ItemsSource = App.Patients.GetAllPatients();
         }
     }
 }
