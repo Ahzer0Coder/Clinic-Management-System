@@ -1,12 +1,197 @@
-﻿<UserControl x:Class="Datastructure_project.Views.AppointmentsView"
+<UserControl x:Class="Datastructure_project.Views.AppointmentsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:Datastructure_project.Views"
-             mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
-    <Grid Background="#FFF1F7F7">
-            
+             FlowDirection="RightToLeft" Background="{StaticResource ClinicBackground}"
+             FontFamily="Segoe UI" Width="1240" Height="710">
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.02*"/>
+            <ColumnDefinition Width="2.08*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource ClinicCard}" Margin="0,0,0,14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0">
+                    <TextBlock Text="حجز موعد" Style="{StaticResource ClinicCardTitle}"/>
+                </DockPanel>
+
+                <StackPanel Grid.Row="2">
+                    <TextBlock Text="المريض (الرقم القومي)" Style="{StaticResource ClinicLabel}" Margin="0,0,0,6"/>
+                    <TextBox Style="{StaticResource txtboxRound}" Text="301052298877" Height="56" Width="244"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="4">
+                    <TextBlock Text="الطبيب" Style="{StaticResource ClinicLabel}" Margin="0,0,0,6"/>
+                    <ComboBox Height="42" Padding="10,7" FontFamily="Segoe UI" FontSize="14" FlowDirection="RightToLeft" HorizontalContentAlignment="Right" SelectedIndex="0">
+                        <ComboBoxItem Content="د. أحمد سمير"/>
+                        <ComboBoxItem Content="د. منى فؤاد"/>
+                    </ComboBox>
+                    <Grid Margin="0,14,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="0.8*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="7,0,0,0">
+                            <TextBlock Text="التاريخ" Style="{StaticResource ClinicLabel}" Margin="0,0,0,6"/>
+                            <TextBox Style="{StaticResource txtboxRound}" Text="2026-11-21" Height="55"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0,0,7,0">
+                            <TextBlock Text="الوقت" Style="{StaticResource ClinicLabel}" Margin="0,0,0,6"/>
+                            <TextBox Style="{StaticResource txtboxRound}" Text="11:30" Height="55"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="الأولوية" Style="{StaticResource ClinicLabel}" Margin="0,0,0,6"/>
+                    <ComboBox Height="42" Padding="10,7" FontFamily="Segoe UI" FontSize="14" FlowDirection="RightToLeft" HorizontalContentAlignment="Right" SelectedIndex="1">
+                        <ComboBoxItem Content="عادي"/>
+                        <ComboBoxItem Content="محجوز"/>
+                        <ComboBoxItem Content="طارئ"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="إلغاء" Style="{StaticResource DangerButton}" MinWidth="74" Height="44" Margin="0,0,10,0"/>
+                    <Button Content="تعديل" Style="{StaticResource OutlineButton}" MinWidth="78" Height="44" Margin="0,0,10,0"/>
+                    <Button Content="حجز" Style="{StaticResource btnRound}" MinWidth="74" Height="44"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Column="0" Grid.Row="1" Background="{StaticResource ClinicTealPale}" CornerRadius="15" Padding="20,16" Margin="0,0,0,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right">
+                    <TextBlock Text="11:30" FontSize="25" FontWeight="Bold" Foreground="{StaticResource ClinicTealDark}" Margin="0,8,0,0"/>
+                </StackPanel>
+                <TextBlock Text="اليوم" Foreground="{StaticResource ClinicMuted}" VerticalAlignment="Center"/>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Grid.RowSpan="2" Style="{StaticResource ClinicCard}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="16"/>
+                    <RowDefinition Height="48"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <DockPanel Grid.Row="0">
+                    <TextBlock Text="مواعيد اليوم (مرتبة بالوقت)" Style="{StaticResource ClinicCardTitle}"/>
+                </DockPanel>
+                <Border Grid.Row="2" Background="{StaticResource ClinicSurfaceAlt}" CornerRadius="9" Padding="13,13">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="86"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="160"/>
+                            <ColumnDefinition Width="105"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="الوقت" Style="{StaticResource ClinicLabel}"/>
+                        <TextBlock Grid.Column="1" Text="المريض" Style="{StaticResource ClinicLabel}"/>
+                        <TextBlock Grid.Column="2" Text="الطبيب" Style="{StaticResource ClinicLabel}" TextAlignment="Center"/>
+                        <TextBlock Grid.Column="3" Text="الأولوية" Style="{StaticResource ClinicLabel}" TextAlignment="Center"/>
+                    </Grid>
+                </Border>
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Margin="0,8,0,0">
+                    <StackPanel>
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="13,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="86"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="105"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="09:00" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="سارة أحمد" FontSize="15" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="د. أحمد سمير" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Border Grid.Column="3" Background="{StaticResource ClinicGoldPale}" CornerRadius="16" Padding="10,4" HorizontalAlignment="Center">
+                                    <TextBlock Text="محجوز" Foreground="{StaticResource ClinicGold}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="13,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="86"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="105"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="09:30" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="خالد حسن" FontSize="15" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="د. أحمد سمير" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Border Grid.Column="3" Background="{StaticResource ClinicGreenPale}" CornerRadius="16" Padding="10,4" HorizontalAlignment="Center">
+                                    <TextBlock Text="عادي" Foreground="{StaticResource ClinicGreen}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="13,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="86"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="105"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="10:00" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="ليلى محمود" FontSize="15" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="د. منى فؤاد" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Border Grid.Column="3" Background="{StaticResource ClinicGoldPale}" CornerRadius="16" Padding="10,4" HorizontalAlignment="Center">
+                                    <TextBlock Text="محجوز" Foreground="{StaticResource ClinicGold}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <Border Background="{StaticResource ClinicTealPale}" CornerRadius="8" Padding="13,18" Margin="0,2,0,2">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="86"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="105"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="10:30" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="محمد علي حسن" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="د. أحمد سمير" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Border Grid.Column="3" Background="{StaticResource ClinicRedPale}" CornerRadius="16" Padding="10,4" HorizontalAlignment="Center">
+                                    <TextBlock Text="طارئ" Foreground="{StaticResource ClinicRed}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="13,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="86"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="160"/>
+                                    <ColumnDefinition Width="105"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="11:00" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="يوسف إبراهيم" FontSize="15" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="د. منى فؤاد" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Border Grid.Column="3" Background="{StaticResource ClinicGreenPale}" CornerRadius="16" Padding="10,4" HorizontalAlignment="Center">
+                                    <TextBlock Text="عادي" Foreground="{StaticResource ClinicGreen}"/>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+                <DockPanel Grid.Row="4" Margin="0,12,0,0">
+                    <Button Content="تراجع عن آخر عملية" Style="{StaticResource OutlineButton}" MinWidth="165" Height="44"/>
+                </DockPanel>
+            </Grid>
+        </Border>
     </Grid>
 </UserControl>
