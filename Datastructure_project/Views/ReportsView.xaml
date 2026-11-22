@@ -1,0 +1,182 @@
+<UserControl x:Class="Datastructure_project.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft" Background="{StaticResource ClinicBackground}"
+             FontFamily="Segoe UI" Width="1240" Height="720">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="108"/>
+            <RowDefinition Height="14"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="58"/>
+        </Grid.RowDefinitions>
+
+        <UniformGrid Grid.Row="0" Rows="1" Columns="4">
+            <Border Style="{StaticResource ClinicCard}" Padding="18,16" Margin="0,0,6,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="إجمالي المرضى هذا الأسبوع" Style="{StaticResource ClinicLabel}"/>
+                    <TextBlock Text="378" Style="{StaticResource ClinicMetric}" Margin="0,7,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource ClinicCard}" Padding="18,16" Margin="6,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="حالات طارئة" Style="{StaticResource ClinicLabel}"/>
+                    <TextBlock Text="21" Style="{StaticResource ClinicMetric}" Foreground="{StaticResource ClinicRed}" Margin="0,7,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource ClinicCard}" Padding="18,16" Margin="6,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="متوسط الانتظار" Style="{StaticResource ClinicLabel}"/>
+                    <TextBlock Text="14 د" Style="{StaticResource ClinicMetric}" Margin="0,7,0,0"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource ClinicCard}" Padding="18,16" Margin="6,0,0,0">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="مواعيد ملغاة" Style="{StaticResource ClinicLabel}"/>
+                    <TextBlock Text="9" Style="{StaticResource ClinicMetric}" Margin="0,7,0,0"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.85*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource ClinicCard}" Margin="0,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="18"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="عدد المرضى يومياً" Style="{StaticResource ClinicCardTitle}"/>
+                    <UniformGrid Grid.Row="2" Columns="7" FlowDirection="RightToLeft" Margin="0,2,0,0">
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="46" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="92" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="السبت" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="70" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="140" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="الأحد" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="58" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="116" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="الإثنين" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="82" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="164" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="الثلاثاء" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="64" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="128" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="الأربعاء" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="38" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="76" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="الخميس" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Height="260" VerticalAlignment="Bottom">
+                            <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center">
+                                <TextBlock Text="20" TextAlignment="Center" Margin="0,0,0,8"/>
+                                <Border Background="{StaticResource ClinicTeal}" Width="46" Height="40" CornerRadius="6,6,0,0"/>
+                                <TextBlock Text="الجمعة" Style="{StaticResource ClinicLabel}" TextAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </UniformGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1" Style="{StaticResource ClinicCard}" Margin="14,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="18"/>
+                        <RowDefinition Height="48"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="توزيع الأولويات" Style="{StaticResource ClinicCardTitle}"/>
+                    <Border Grid.Row="2" Background="{StaticResource ClinicSurfaceAlt}" CornerRadius="9" Padding="12,13">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="72"/>
+                                <ColumnDefinition Width="72"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="النوع" Style="{StaticResource ClinicLabel}"/>
+                            <TextBlock Grid.Column="1" Text="العدد" Style="{StaticResource ClinicLabel}" TextAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="النسبة" Style="{StaticResource ClinicLabel}" TextAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <StackPanel Grid.Row="3" Margin="0,7,0,0">
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="11,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="72"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="{StaticResource ClinicRedPale}" CornerRadius="15" Padding="10,4" HorizontalAlignment="Right">
+                                    <TextBlock Text="طارئ" Foreground="{StaticResource ClinicRed}"/>
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="21" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="6%" TextAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="11,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="72"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="{StaticResource ClinicGoldPale}" CornerRadius="15" Padding="10,4" HorizontalAlignment="Right">
+                                    <TextBlock Text="محجوز" Foreground="{StaticResource ClinicGold}"/>
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="168" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="44%" TextAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <Border BorderBrush="{StaticResource ClinicLine}" BorderThickness="0,0,0,1" Padding="11,15">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="72"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="{StaticResource ClinicGreenPale}" CornerRadius="15" Padding="10,4" HorizontalAlignment="Right">
+                                    <TextBlock Text="عادي" Foreground="{StaticResource ClinicGreen}"/>
+                                </Border>
+                                <TextBlock Grid.Column="1" Text="189" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="50%" TextAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+            <Button Content="الأسبوع السابق" Style="{StaticResource OutlineButton}" Height="44" MinWidth="140" Margin="0,0,10,0"/>
+            <Button Content="تصدير التقرير" Style="{StaticResource btnRound}" Height="44" MinWidth="128"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

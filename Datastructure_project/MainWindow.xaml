@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:v="clr-namespace:Datastructure_project.Views"
         Title="نظام إدارة العيادة"
-        Width="1240" Height="820" MinWidth="1050" MinHeight="700"
+        Width="1240" Height="720" MinWidth="1050" MinHeight="700"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource ClinicBackground}"
         FlowDirection="LeftToRight"
