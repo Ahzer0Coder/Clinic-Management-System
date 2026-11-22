@@ -7,7 +7,8 @@ namespace Datastructure_project
     {
         public MainWindow()
         {
-            InitializeComponent();
+          // InitializeComponent();
+
         }
 
         private void Reports_SelectionChanged(object sender, SelectionChangedEventArgs e)
