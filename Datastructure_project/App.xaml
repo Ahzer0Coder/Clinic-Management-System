@@ -18,11 +18,36 @@
         <SolidColorBrush x:Key="ClinicGreen" Color="#187A43"/>
         <SolidColorBrush x:Key="ClinicGreenPale" Color="#DDF8E7"/>
 
+        <SolidColorBrush x:Key="PageBg" Color="#F0F6F5"/>
+        <SolidColorBrush x:Key="Primary" Color="#0E766D"/>
+        <SolidColorBrush x:Key="Muted" Color="#64748B"/>
+        <SolidColorBrush x:Key="Line" Color="#DCE7E6"/>
+        <SolidColorBrush x:Key="Danger" Color="#C62828"/>
+
         <Style TargetType="TextBlock">
             <Setter Property="Foreground" Value="{StaticResource ClinicInk}"/>
             <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
         </Style>
+
+        <Style x:Key="NavButton" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="3,0"/>
+        </Style>
+        <Style x:Key="Badge" TargetType="Label">
+            <Setter Property="Background" Value="{StaticResource ClinicTealPale}"/>
+            <Setter Property="Foreground" Value="{StaticResource ClinicTeal}"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style x:Key="EmergencyRow" TargetType="DataGridRow"/>
+        <DataTemplate x:Key="PriorityCell">
+            <TextBlock Text="{Binding Priority}" VerticalAlignment="Center"/>
+        </DataTemplate>
+        <SolidColorBrush x:Key="Chip" Color="#E2F1EF"/>
 
         <Style x:Key="ClinicCard" TargetType="Border">
             <Setter Property="Background" Value="White"/>
@@ -95,6 +120,10 @@
             <Setter Property="BorderBrush" Value="#D85B5B"/>
         </Style>
 
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource ClinicLabel}"/>
+        <Style x:Key="Card" TargetType="Border" BasedOn="{StaticResource ClinicCard}"/>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource btnRound}"/>
+
         <Style x:Key="txtboxRound" TargetType="TextBox">
             <Setter Property="Height" Value="42"/>
             <Setter Property="Padding" Value="12,8"/>
@@ -106,7 +135,8 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FlowDirection" Value="RightToLeft"/>
             <Setter Property="TextAlignment" Value="Right"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">

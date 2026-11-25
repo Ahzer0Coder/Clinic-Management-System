@@ -1,14 +1,14 @@
-﻿using System.Configuration;
-using System.Data;
+﻿using Datastructure_project.Services;
 using System.Windows;
+using Datastructure_project.DataStructures;
 
-namespace Datastructure_project
+
+
+namespace Datastructure_project;
+
+public partial class App : Application
 {
-    /// <summary>
-    /// Interaction logic for App.xaml
-    /// </summary>
-    public partial class App : Application
-    {
-    }
 
+        public static PatientService Patients { get; } = new PatientService();
+    
 }
