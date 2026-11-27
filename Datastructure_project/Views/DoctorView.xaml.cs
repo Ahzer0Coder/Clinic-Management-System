@@ -25,9 +25,7 @@ public partial class DoctorView : UserControl
         else
         {
             QueueEntry nextPatient = queue[0];
-            QueueInfoText.Text = "عدد المرضى في الانتظار: " + queue.Count +
-                                 " - التالي: " + nextPatient.PatientName +
-                                 " (" + nextPatient.Priority + ")";
+            QueueInfoText.Text = "عدد المرضى في الانتظار: " + queue.Count + " - التالي: " + nextPatient.PatientName +" (" + nextPatient.Priority + ")";
         }
     }
 
