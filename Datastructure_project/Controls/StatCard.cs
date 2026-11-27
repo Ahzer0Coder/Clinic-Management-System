@@ -14,7 +14,7 @@ public sealed class StatCard : Border
         DependencyProperty.Register(nameof(Value), typeof(string), typeof(StatCard));
 
     public static readonly DependencyProperty ValueBrushProperty =
-        DependencyProperty.Register(nameof(ValueBrush), typeof(Brush), typeof(StatCard));
+        DependencyProperty.Register(nameof(ValueBrush), typeof(Brush), typeof(StatCard), new PropertyMetadata(Brushes.Black));
 
     public string? Label
     {

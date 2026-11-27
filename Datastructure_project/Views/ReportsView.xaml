@@ -10,10 +10,10 @@
         </Grid.RowDefinitions>
 
         <UniformGrid Rows="1">
-            <c:StatCard Label="إجمالي المرضى هذا الأسبوع" Value="378" Margin="0,0,8,0"/>
-            <c:StatCard Label="حالات طارئة" Value="21" ValueBrush="{StaticResource Danger}" Margin="0,0,8,0"/>
-            <c:StatCard Label="متوسط الانتظار" Value="14 د" Margin="0,0,8,0"/>
-            <c:StatCard Label="مواعيد ملغاة" Value="9"/>
+            <c:StatCard x:Name="PatientCard" Label="المرضى المسجلون" Value="0" Margin="0,0,8,0"/>
+            <c:StatCard x:Name="EmergencyCard" Label="المواعيد الطارئة" Value="0" ValueBrush="{StaticResource Danger}" Margin="0,0,8,0"/>
+            <c:StatCard x:Name="VisitCard" Label="إجمالي الزيارات" Value="0" Margin="0,0,8,0"/>
+            <c:StatCard x:Name="AppointmentCard" Label="المواعيد القادمة" Value="0"/>
         </UniformGrid>
 
         <Grid Grid.Row="1" Margin="0,16,0,0">
@@ -28,7 +28,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
-                    <TextBlock Text="عدد المرضى يوميا" FontSize="17" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <TextBlock Text="عدد الزيارات يوميًا" FontSize="17" FontWeight="Bold" Margin="0,0,0,12"/>
                     <!-- الأعمدة بتتبنى في الكود وبتتمدد بنسب -->
                     <UniformGrid x:Name="ChartHost" Grid.Row="1" Rows="1"/>
                 </Grid>
@@ -41,7 +41,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <TextBlock Text="توزيع الأولويات" FontSize="17" FontWeight="Bold" Margin="0,0,0,12"/>
-                    <DataGrid x:Name="StatsGrid" Grid.Row="1">
+                    <DataGrid AutoGenerateColumns="False" IsReadOnly="True" x:Name="StatsGrid" Grid.Row="1">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Header="النوع" CellTemplate="{StaticResource PriorityCell}" Width="*"/>
                             <DataGridTextColumn Header="العدد" Binding="{Binding Count}" Width="70"/>
@@ -53,8 +53,8 @@
         </Grid>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,16,0,0">
-            <Button Content="تصدير التقرير" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0"/>
-            <Button Content="الأسبوع السابق" Style="{StaticResource OutlineButton}"/>
+            <Button Content="تصدير التقرير" Click="Export_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0"/>
+            <Button Content="تحديث" Click="Refresh_Click" Style="{StaticResource OutlineButton}"/>
         </StackPanel>
     </Grid>
 </UserControl>

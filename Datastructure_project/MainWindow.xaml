@@ -22,9 +22,9 @@
                 <TextBlock Text="نظام إدارة العيادة" Foreground="White" FontSize="22" FontWeight="Bold"
                    VerticalAlignment="Center" Margin="0,0,28,0"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                    <RadioButton GroupName="nav" Tag="Patients"     Content="المرضى"   Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
+                    <RadioButton GroupName="nav" Tag="Patients"     Content="المرضى"   Style="{StaticResource NavButton}" Checked="Nav_Checked" IsChecked="True"/>
                     <RadioButton GroupName="nav" Tag="Appointments" Content="المواعيد" Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
-                    <RadioButton GroupName="nav" Tag="Reception"    Content="الاستقبال" Style="{StaticResource NavButton}" Checked="Nav_Checked" IsChecked="True"/>
+                    <RadioButton GroupName="nav" Tag="Reception"   Content="الاستقبال" Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
                     <RadioButton GroupName="nav" Tag="Doctor"       Content="الطبيب"   Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
                     <RadioButton GroupName="nav" Tag="Reports"      Content="التقارير" Style="{StaticResource NavButton}" Checked="Nav_Checked"/>
                 </StackPanel>

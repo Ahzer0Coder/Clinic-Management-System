@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+namespace Datastructure_project.Models;
 
-namespace Datastructure_project.Models
+public class QueueEntry
 {
-    internal class QueueEntry
-    {
-    }
+    public string NationalId { get; set; } = "";
+    public string PatientName { get; set; } = "";
+    public Priority Priority { get; set; }
+    public DateTime ArrivalTime { get; set; } = DateTime.Now;
+    public string ArrivalText => ArrivalTime.ToString("HH:mm");
 }

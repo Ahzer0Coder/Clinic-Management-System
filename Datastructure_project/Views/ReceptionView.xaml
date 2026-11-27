@@ -4,42 +4,32 @@
              xmlns:c="clr-namespace:Datastructure_project.Controls">
     <Grid Margin="18">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" MinWidth="320"/>
+            <ColumnDefinition Width="*" MinWidth="300"/>
             <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
 
-        <Grid Grid.Column="0" Margin="0,0,9,0">
+        <Grid Margin="0,0,9,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
+
             <Border Style="{StaticResource Card}">
                 <StackPanel>
-                    <TextBlock Text="الرقم القومي" Style="{StaticResource FieldLabel}" Margin="0,4,0,6"/>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBox Text="298010112345"/>
-                        <Button Grid.Column="1" Content="بحث" Style="{StaticResource OutlineButton}" Margin="8,0,0,0"/>
-                    </Grid>
-                    <Border Background="{StaticResource PageBg}" CornerRadius="8" Padding="12,10" Margin="0,12,0,0">
-                        <TextBlock Text="محمد علي حسن · 42 سنة · 3 زيارات سابقة" TextWrapping="Wrap"/>
+                    <TextBlock Text="تسجيل وصول مريض" Style="{StaticResource ClinicCardTitle}" Margin="0,0,0,12"/>
+                    <TextBlock Text="اختر المريض" Style="{StaticResource FieldLabel}" Margin="0,4,0,6"/>
+                    <ComboBox x:Name="PatientBox" DisplayMemberPath="DisplayName" SelectionChanged="Patient_SelectionChanged"/>
+                    <TextBlock Text="الأولوية من الموعد" Style="{StaticResource FieldLabel}" Margin="0,14,0,6"/>
+                    <Border Background="{StaticResource ClinicTealPale}" CornerRadius="8" Padding="10">
+                        <TextBlock x:Name="PriorityText" Text="اختر مريضًا لعرض أولوية موعده." Foreground="{StaticResource ClinicTeal}"/>
                     </Border>
-                    <TextBlock Text="الأولوية" Style="{StaticResource FieldLabel}"/>
-                    <UniformGrid Rows="1">
-                        <RadioButton GroupName="p" Content="عادي"  Margin="0,0,6,0" Padding="6,12"/>
-                        <RadioButton GroupName="p" Content="محجوز" Margin="0,0,6,0" Padding="6,12"/>
-                        <RadioButton GroupName="p" Content="طارئ" IsChecked="True" Padding="6,12" Foreground="{StaticResource Danger}" FontWeight="Bold"/>
-                    </UniformGrid>
-                    <Button Content="تسجيل الوصول" Style="{StaticResource PrimaryButton}" Margin="0,16,0,0" Padding="0,13"/>
+                    <Button Content="إضافة إلى الانتظار" Click="CheckIn_Click" Style="{StaticResource PrimaryButton}" Margin="0,18,0,0"/>
                 </StackPanel>
             </Border>
+
             <UniformGrid Grid.Row="1" Rows="1" Margin="0,16,0,0">
-                <c:StatCard Label="في الانتظار" Value="7" Margin="0,0,8,0"/>
-                <c:StatCard Label="حالات طارئة" Value="1" ValueBrush="{StaticResource Danger}" Margin="0,0,8,0"/>
-                <c:StatCard Label="متوسط الانتظار" Value="14 د"/>
+                <c:StatCard x:Name="WaitingCard" Label="في الانتظار" Value="0" Margin="0,0,8,0"/>
+                <c:StatCard x:Name="EmergencyCard" Label="حالات طارئة" Value="0" ValueBrush="{StaticResource Danger}"/>
             </UniformGrid>
         </Grid>
 
@@ -50,25 +40,17 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <DataGrid x:Name="QueueGrid" Grid.Row="1" RowStyle="{StaticResource EmergencyRow}">
+                <TextBlock Text="قائمة الانتظار" Style="{StaticResource ClinicCardTitle}" Margin="0,0,0,12"/>
+                <DataGrid x:Name="QueueGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="50"/>
-                        <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="*"/>
-                        <DataGridTemplateColumn Header="الأولوية" CellTemplate="{StaticResource PriorityCell}" Width="120"/>
-                        <DataGridTextColumn Header="وقت الوصول" Binding="{Binding Arrival}" Width="110"/>
-                        <DataGridTextColumn Header="الانتظار" Binding="{Binding Wait}" Width="90"/>
+                        <DataGridTextColumn Header="المريض" Binding="{Binding PatientName}" Width="*"/>
+                        <DataGridTextColumn Header="الأولوية" Binding="{Binding Priority}" Width="120"/>
+                        <DataGridTextColumn Header="وقت الوصول" Binding="{Binding ArrivalText}" Width="120"/>
                     </DataGrid.Columns>
                 </DataGrid>
-                <Grid Grid.Row="2" Margin="0,14,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="استدعاء التالي" Style="{StaticResource PrimaryButton}" Margin="0,0,10,0"/>
-                        <Button Content="تراجع عن آخر عملية" Style="{StaticResource OutlineButton}"/>
-                    </StackPanel>
-                </Grid>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,14,0,0">
+                    <Button Content="حذف المحدد" Click="RemoveSelected_Click" Style="{StaticResource DangerButton}"/>
+                </StackPanel>
             </Grid>
         </Border>
     </Grid>

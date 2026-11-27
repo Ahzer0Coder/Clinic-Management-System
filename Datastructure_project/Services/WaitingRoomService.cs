@@ -1,12 +1,89 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Datastructure_project.DataStructures;
+using Datastructure_project.Models;
 
-namespace Datastructure_project.Services
+namespace Datastructure_project.Services;
+
+public class WaitingRoomService
 {
-    internal class WaitingRoomService
+    private List<QueueEntry> waitingQueue;
+
+    public WaitingRoomService(List<QueueEntry> savedQueue)
     {
+        waitingQueue = savedQueue;
+    }
+
+    public bool AddPatientToQueue(Patient patient, Priority priority)
+    {
+        for (int i = 0; i < waitingQueue.Count; i++)
+        {
+            if (waitingQueue[i].NationalId == patient.NationalId)
+            {
+                return false;
+            }
+        }
+
+        QueueEntry entry = new QueueEntry();
+        entry.NationalId = patient.NationalId;
+        entry.PatientName = patient.Name;
+        entry.Priority = priority;
+        entry.ArrivalTime = DateTime.Now;
+
+        waitingQueue.Add(entry);
+        return true;
+    }
+
+    public List<QueueEntry> GetQueueInOrder()
+    {
+        MinHeap smartQueue = CreateSmartQueue();
+        List<QueueEntry> result = new List<QueueEntry>();
+
+        while (smartQueue.Count > 0)
+        {
+            QueueEntry? entry = smartQueue.RemoveMin();
+
+            if (entry != null)
+            {
+                result.Add(entry);
+            }
+        }
+
+        return result;
+    }
+
+    public QueueEntry? CallNextPatient()
+    {
+        MinHeap smartQueue = CreateSmartQueue();
+        QueueEntry? nextPatient = smartQueue.RemoveMin();
+
+        if (nextPatient != null)
+        {
+            waitingQueue.Remove(nextPatient);
+        }
+
+        return nextPatient;
+    }
+
+    public void RemovePatientFromQueue(string nationalId)
+    {
+        for (int i = 0; i < waitingQueue.Count; i++)
+        {
+            if (waitingQueue[i].NationalId == nationalId)
+            {
+                waitingQueue.RemoveAt(i);
+                return;
+            }
+        }
+    }
+
+    private MinHeap CreateSmartQueue()
+    {
+        MinHeap smartQueue = new MinHeap();
+
+        for (int i = 0; i < waitingQueue.Count; i++)
+        {
+            smartQueue.Add(waitingQueue[i]);
+        }
+
+        return smartQueue;
     }
 }

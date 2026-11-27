@@ -1,49 +1,104 @@
-﻿using Datastructure_project.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Datastructure_project.Models;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace Datastructure_project.Views
+namespace Datastructure_project.Views;
+
+public partial class PatientsView : UserControl
 {
-    /// <summary>
-    /// Interaction logic for UserControl1.xaml
-    /// </summary>
-    public partial class PatientsView : UserControl
+    public PatientsView()
     {
-        public PatientsView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        ShowPatients();
+    }
 
-        private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
+    private void ShowPatients()
+    {
+        List<Patient> allPatients = App.Patients.GetPatients();
+        List<Patient> shownPatients = new List<Patient>();
+        string searchText = SearchBox.Text.Trim();
 
-        }
-        private void Save_Click(object sender, RoutedEventArgs e)
+        for (int i = 0; i < allPatients.Count; i++)
         {
-            var patient = new Patient
+            Patient patient = allPatients[i];
+
+            if (searchText == "" || patient.Name.Contains(searchText) || patient.NationalId.Contains(searchText))
             {
-                NationalId = NationalIdBox.Text.Trim(),
-                Name = NameBox.Text.Trim(),
-                Age = int.Parse(AgeBox.Text),
-                Phone = PhoneBox.Text.Trim()
-            };
-
-            App.Patients.AddPatient(patient);
-
-            PatientsGrid.ItemsSource = null;
-            PatientsGrid.ItemsSource = App.Patients.GetAllPatients();
+                shownPatients.Add(patient);
+            }
         }
+
+        PatientsGrid.ItemsSource = shownPatients;
+    }
+
+    private void Save_Click(object sender, RoutedEventArgs e)
+    {
+        int age;
+
+        if (!int.TryParse(AgeBox.Text, out age))
+        {
+            MessageBox.Show("اكتب السن بشكل صحيح.");
+            return;
+        }
+
+        Patient patient = new Patient();
+        patient.NationalId = NationalIdBox.Text.Trim();
+        patient.Name = NameBox.Text.Trim();
+        patient.Age = age;
+        patient.Phone = PhoneBox.Text.Trim();
+
+        if (App.Patients.AddPatient(patient))
+        {
+            App.Save();
+            ClearBoxes();
+        }
+        else
+        {
+            MessageBox.Show("تأكد من البيانات. الرقم القومي لا يمكن تكراره.");
+        }
+    }
+
+    private void Delete_Click(object sender, RoutedEventArgs e)
+    {
+        Patient? patient = PatientsGrid.SelectedItem as Patient;
+
+        if (patient == null)
+        {
+            patient = App.Patients.FindPatient(NationalIdBox.Text.Trim());
+        }
+
+        if (patient == null)
+        {
+            MessageBox.Show("اختر مريضًا من الجدول أو اكتب رقمه القومي.");
+            return;
+        }
+
+        App.Patients.DeletePatient(patient.NationalId);
+        App.Save();
+        ClearBoxes();
+    }
+
+    private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        ShowPatients();
+    }
+
+    private void Search_Click(object sender, RoutedEventArgs e)
+    {
+        ShowPatients();
+    }
+
+    private void New_Click(object sender, RoutedEventArgs e)
+    {
+        ClearBoxes();
+    }
+
+    private void ClearBoxes()
+    {
+        NationalIdBox.Clear();
+        NameBox.Clear();
+        AgeBox.Clear();
+        PhoneBox.Clear();
+        ShowPatients();
     }
 }

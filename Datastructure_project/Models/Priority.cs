@@ -1,12 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+namespace Datastructure_project.Models;
 
-namespace Datastructure_project.Models
-{
-    internal class Priority
-    {
-    }
-}
+public enum Priority { عادي = 3, محجوز = 2, طارئ = 1 }

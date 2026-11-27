@@ -1,34 +1,63 @@
-﻿using System.Collections.Generic;
-using Datastructure_project.DataStructures;
 using Datastructure_project.Models;
 
-namespace Datastructure_project.Services
+namespace Datastructure_project.Services;
+
+public class PatientService
 {
-    public class PatientService
+    private List<Patient> patients;
+
+    public PatientService(List<Patient> savedPatients)
     {
-        private readonly HashTable _patients = new HashTable();
+        patients = savedPatients;
+    }
 
-        public bool AddPatient(Patient patient)
+    public bool AddPatient(Patient patient)
+    {
+        if (patient.NationalId == "" || patient.Name == "" || patient.Age <= 0)
         {
-            if (string.IsNullOrWhiteSpace(patient.NationalId))
+            return false;
+        }
+
+        for (int i = 0; i < patients.Count; i++)
+        {
+            if (patients[i].NationalId == patient.NationalId)
+            {
                 return false;
-
-            return _patients.Add(patient.NationalId, patient);
+            }
         }
 
-        public Patient FindPatient(string nationalId)
+        patients.Add(patient);
+        return true;
+    }
+
+    public Patient? FindPatient(string nationalId)
+    {
+        for (int i = 0; i < patients.Count; i++)
         {
-            return _patients.Find(nationalId);
+            if (patients[i].NationalId == nationalId)
+            {
+                return patients[i];
+            }
         }
 
-        public bool RemovePatient(string nationalId)
+        return null;
+    }
+
+    public bool DeletePatient(string nationalId)
+    {
+        Patient? patient = FindPatient(nationalId);
+
+        if (patient == null)
         {
-            return _patients.Remove(nationalId);
+            return false;
         }
 
-        public List<Patient> GetAllPatients()
-        {
-            return _patients.GetAll();
-        }
+        patients.Remove(patient);
+        return true;
+    }
+
+    public List<Patient> GetPatients()
+    {
+        return patients;
     }
 }

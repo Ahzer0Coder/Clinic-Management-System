@@ -1,45 +1,53 @@
-﻿using Datastructure_project.Models;
-using Datastructure_project.Services;
-using Datastructure_project.Views;
+using Datastructure_project.Views; 
 using System.Windows;
 using System.Windows.Controls;
-using System.Collections.Generic;
 
-namespace Datastructure_project
-{   
+namespace Datastructure_project;
 
-    public partial class MainWindow : Window
+public partial class MainWindow : Window
+{
+    public MainWindow()
     {
-        private readonly Dictionary<string, UserControl> _views = new();
+        InitializeComponent();
+        Show("Patients");
+    }
 
-        public MainWindow()
-        {
-            InitializeComponent();
-            Show("Reception");
-        }
-     
+    private void Nav_Checked(object sender, RoutedEventArgs e)
+    {
+        RadioButton button = (RadioButton)sender;
+        string pageName = button.Tag.ToString() ?? "Patients";
 
-        private void Nav_Checked(object sender, RoutedEventArgs e)
+        if (Host == null)
+            return;
+
+        Show(pageName);
+    }
+
+    private void Show(string pageName)
+    {
+        UserControl view;
+
+        if (pageName == "Appointments")
         {
-            if (Host == null) return;
-            Show((string)((RadioButton)sender).Tag);
+            view = new AppointmentsView();
+        }
+        else if (pageName == "Reception")
+        {
+            view = new ReceptionView();
+        }
+        else if (pageName == "Doctor")
+        {
+            view = new DoctorView();
+        }
+        else if (pageName == "Reports")
+        {
+            view = new ReportsView();
+        }
+        else
+        {
+            view = new PatientsView();
         }
 
-        private void Show(string key)
-        {
-            if (!_views.TryGetValue(key, out var view))
-            {
-                view = key switch
-                {
-                    "Patients" => new PatientsView(),
-                    "Appointments" => new AppointmentsView(),
-                    "Doctor" => new DoctorView(),
-                    "Reports" => new ReportsView(),
-                    _ => new ReceptionView()
-                };
-                _views[key] = view;
-            }
-            Host.Content = view;
-        }
+        Host.Content = view;
     }
 }
