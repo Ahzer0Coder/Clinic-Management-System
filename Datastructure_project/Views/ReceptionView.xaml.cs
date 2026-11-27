@@ -71,6 +71,12 @@ public partial class ReceptionView : UserControl
             return;
         }
 
+        if (App.Data.CurrentPatient != null && App.Data.CurrentPatient.NationalId == patient.NationalId)
+        {
+            MessageBox.Show("المريض عند الطبيب الآن.");
+            return;
+        }
+
         Appointment? appointment = App.Appointments.GetTodayAppointment(patient.NationalId);
 
         if (appointment == null)

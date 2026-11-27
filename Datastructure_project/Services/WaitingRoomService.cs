@@ -6,10 +6,12 @@ namespace Datastructure_project.Services;
 public class WaitingRoomService
 {
     private List<QueueEntry> waitingQueue;
+    private MinHeap smartQueue;
 
     public WaitingRoomService(List<QueueEntry> savedQueue)
     {
         waitingQueue = savedQueue;
+        smartQueue = CreateSmartQueue();
     }
 
     public bool AddPatientToQueue(Patient patient, Priority priority)
@@ -29,17 +31,19 @@ public class WaitingRoomService
         entry.ArrivalTime = DateTime.Now;
 
         waitingQueue.Add(entry);
+        smartQueue.Add(entry);
         return true;
     }
 
+    // ترتيب الانتظار للعرض فقط (بنعمل heap مؤقت عشان الـ heap الأساسي ميتأثرش)
     public List<QueueEntry> GetQueueInOrder()
     {
-        MinHeap smartQueue = CreateSmartQueue();
+        MinHeap tempQueue = CreateSmartQueue();
         List<QueueEntry> result = new List<QueueEntry>();
 
-        while (smartQueue.Count > 0)
+        while (tempQueue.Count > 0)
         {
-            QueueEntry? entry = smartQueue.RemoveMin();
+            QueueEntry? entry = tempQueue.RemoveMin();
 
             if (entry != null)
             {
@@ -52,7 +56,6 @@ public class WaitingRoomService
 
     public QueueEntry? CallNextPatient()
     {
-        MinHeap smartQueue = CreateSmartQueue();
         QueueEntry? nextPatient = smartQueue.RemoveMin();
 
         if (nextPatient != null)
@@ -70,6 +73,9 @@ public class WaitingRoomService
             if (waitingQueue[i].NationalId == nationalId)
             {
                 waitingQueue.RemoveAt(i);
+
+                // الحذف من النص مش بيتعمل في الـ heap، فبنبنيه من جديد
+                smartQueue = CreateSmartQueue();
                 return;
             }
         }
@@ -77,13 +83,13 @@ public class WaitingRoomService
 
     private MinHeap CreateSmartQueue()
     {
-        MinHeap smartQueue = new MinHeap();
+        MinHeap heap = new MinHeap();
 
         for (int i = 0; i < waitingQueue.Count; i++)
         {
-            smartQueue.Add(waitingQueue[i]);
+            heap.Add(waitingQueue[i]);
         }
 
-        return smartQueue;
+        return heap;
     }
 }

@@ -15,8 +15,38 @@ public partial class AppointmentsView : UserControl
 
     private void ShowAppointments()
     {
-        ApptGrid.ItemsSource = App.Appointments.GetAppointments();
-        AppointmentCountText.Text = App.Appointments.GetAppointments().Count.ToString();
+        // بنعمل نسخة جديدة من القائمة عشان الجدول يتحدث صح بعد الحجز والتعديل
+        List<Appointment> allAppointments = App.Appointments.GetAppointments();
+        ApptGrid.ItemsSource = new List<Appointment>(allAppointments);
+        AppointmentCountText.Text = allAppointments.Count.ToString();
+    }
+
+    // لما تختار موعد من الجدول بيتكتب في الخانات عشان تعدله بسهولة
+    private void ApptGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        Appointment? appointment = ApptGrid.SelectedItem as Appointment;
+
+        if (appointment == null)
+        {
+            return;
+        }
+
+        PatientIdBox.Text = appointment.NationalId;
+        DateBox.SelectedDate = appointment.Date;
+        TimeBox.Text = appointment.Time;
+
+        if (appointment.Priority == Priority.محجوز)
+        {
+            PriorityBox.SelectedIndex = 1;
+        }
+        else if (appointment.Priority == Priority.طارئ)
+        {
+            PriorityBox.SelectedIndex = 2;
+        }
+        else
+        {
+            PriorityBox.SelectedIndex = 0;
+        }
     }
 
     private Appointment? ReadAppointment(string id)
@@ -36,16 +66,9 @@ public partial class AppointmentsView : UserControl
         }
 
         TimeSpan time;
-        if (!TimeSpan.TryParse(TimeBox.Text, out time))
+        if (!TimeSpan.TryParse(TimeBox.Text.Trim(), out time) || time.Days != 0 || time.TotalHours < 0 || time.TotalHours >= 24)
         {
             MessageBox.Show("اكتب الوقت مثل 11:30.");
-            return null;
-        }
-
-        ComboBoxItem? doctorItem = DoctorBox.SelectedItem as ComboBoxItem;
-        if (doctorItem == null)
-        {
-            MessageBox.Show("اختر طبيبًا.");
             return null;
         }
 
@@ -53,9 +76,11 @@ public partial class AppointmentsView : UserControl
         appointment.Id = id;
         appointment.NationalId = patient.NationalId;
         appointment.Patient = patient.Name;
-        appointment.Doctor = doctorItem.Content.ToString() ?? "";
+        appointment.Doctor = "";
         appointment.Date = DateBox.SelectedDate.Value;
-        appointment.Time = TimeBox.Text.Trim();
+
+        // بنكتب الوقت دايمًا بنفس الشكل (09:30) عشان المقارنة بين الأوقات تبقى صح
+        appointment.Time = time.ToString(@"hh\:mm");
 
         if (PriorityBox.SelectedIndex == 1)
         {
