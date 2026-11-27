@@ -11,7 +11,7 @@
 
         <UniformGrid Rows="1">
             <c:StatCard x:Name="PatientCard" Label="المرضى المسجلون" Value="0" Margin="0,0,8,0"/>
-            <c:StatCard x:Name="EmergencyCard" Label="المواعيد الطارئة" Value="0" ValueBrush="{StaticResource Danger}" Margin="0,0,8,0"/>
+            <c:StatCard x:Name="EmergencyCard" Label="المواعيد الطارئة" Value="0" ValueBrush="#C62828" Margin="0,0,8,0"/>
             <c:StatCard x:Name="VisitCard" Label="إجمالي الزيارات" Value="0" Margin="0,0,8,0"/>
             <c:StatCard x:Name="AppointmentCard" Label="المواعيد القادمة" Value="0"/>
         </UniformGrid>

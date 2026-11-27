@@ -92,7 +92,6 @@ public class AppointmentService
             Appointment oldAppointment = appointments[i];
 
             if (oldAppointment.Id != ignoredId &&
-                oldAppointment.Doctor == newAppointment.Doctor &&
                 oldAppointment.Date.Date == newAppointment.Date.Date &&
                 oldAppointment.Time == newAppointment.Time)
             {
