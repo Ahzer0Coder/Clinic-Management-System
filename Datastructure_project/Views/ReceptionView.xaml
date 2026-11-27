@@ -29,7 +29,7 @@
 
             <UniformGrid Grid.Row="1" Rows="1" Margin="0,16,0,0">
                 <c:StatCard x:Name="WaitingCard" Label="في الانتظار" Value="0" Margin="0,0,8,0"/>
-                <c:StatCard x:Name="EmergencyCard" Label="حالات طارئة" Value="0" ValueBrush="{StaticResource Danger}"/>
+                <c:StatCard x:Name="EmergencyCard" Label="حالات طارئة" Value="0" ValueBrush="#C62828"/>
             </UniformGrid>
         </Grid>
 

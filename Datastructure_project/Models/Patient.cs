@@ -6,5 +6,9 @@ public class Patient
     public string Name { get; set; } = "";
     public int Age { get; set; }
     public string Phone { get; set; } = "";
-    public string DisplayName => $"{Name} - {NationalId}";
+
+    public string DisplayName
+    {
+        get { return Name + " - " + NationalId; }
+    }
 }

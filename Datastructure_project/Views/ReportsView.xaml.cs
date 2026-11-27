@@ -1,7 +1,4 @@
 using Datastructure_project.Models;
-using Microsoft.Win32;
-using System.IO;
-using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -135,35 +132,4 @@ public partial class ReportsView : UserControl
         }
     }
 
-    private void Export_Click(object sender, RoutedEventArgs e)
-    {
-        SaveFileDialog dialog = new SaveFileDialog();
-        dialog.Filter = "CSV file (*.csv)|*.csv";
-        dialog.FileName = "clinic-report.csv";
-
-        if (dialog.ShowDialog() != true)
-        {
-            return;
-        }
-
-        int emergencyAppointments = 0;
-
-        for (int i = 0; i < App.Data.Appointments.Count; i++)
-        {
-            if (App.Data.Appointments[i].Priority == Priority.طارئ)
-            {
-                emergencyAppointments++;
-            }
-        }
-
-        List<string> lines = new List<string>();
-        lines.Add("Type,Count");
-        lines.Add("Patients," + App.Data.Patients.Count);
-        lines.Add("Appointments," + App.Data.Appointments.Count);
-        lines.Add("Visits," + App.Data.Visits.Count);
-        lines.Add("EmergencyAppointments," + emergencyAppointments);
-
-        File.WriteAllLines(dialog.FileName, lines, new UTF8Encoding(true));
-        MessageBox.Show("تم حفظ التقرير.");
-    }
 }

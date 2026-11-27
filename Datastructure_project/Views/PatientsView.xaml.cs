@@ -31,21 +31,56 @@ public partial class PatientsView : UserControl
         PatientsGrid.ItemsSource = shownPatients;
     }
 
+    // بترجع true لو النص كله أرقام
+    private bool OnlyDigits(string text)
+    {
+        for (int i = 0; i < text.Length; i++)
+        {
+            if (!char.IsDigit(text[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private void Save_Click(object sender, RoutedEventArgs e)
     {
+        string nationalId = NationalIdBox.Text.Trim();
+        string phone = PhoneBox.Text.Trim();
         int age;
 
-        if (!int.TryParse(AgeBox.Text, out age))
+        // الرقم القومي المصري 14 رقم (غيّر الرقم 14 لو محتاج)
+        if (nationalId.Length != 14 || !OnlyDigits(nationalId))
         {
-            MessageBox.Show("اكتب السن بشكل صحيح.");
+            MessageBox.Show("الرقم القومي لازم يكون 14 رقم.");
+            return;
+        }
+
+        if (NameBox.Text.Trim() == "")
+        {
+            MessageBox.Show("اكتب اسم المريض.");
+            return;
+        }
+
+        if (!int.TryParse(AgeBox.Text, out age) || age < 1 || age > 120)
+        {
+            MessageBox.Show("اكتب السن بشكل صحيح (من 1 إلى 120).");
+            return;
+        }
+
+        if (phone != "" && !OnlyDigits(phone))
+        {
+            MessageBox.Show("رقم الهاتف لازم يكون أرقام فقط.");
             return;
         }
 
         Patient patient = new Patient();
-        patient.NationalId = NationalIdBox.Text.Trim();
+        patient.NationalId = nationalId;
         patient.Name = NameBox.Text.Trim();
         patient.Age = age;
-        patient.Phone = PhoneBox.Text.Trim();
+        patient.Phone = phone;
 
         if (App.Patients.AddPatient(patient))
         {
@@ -54,7 +89,7 @@ public partial class PatientsView : UserControl
         }
         else
         {
-            MessageBox.Show("تأكد من البيانات. الرقم القومي لا يمكن تكراره.");
+            MessageBox.Show("الرقم القومي مسجل قبل كده.");
         }
     }
 
@@ -73,7 +108,45 @@ public partial class PatientsView : UserControl
             return;
         }
 
-        App.Patients.DeletePatient(patient.NationalId);
+        string id = patient.NationalId;
+
+        if (App.Data.CurrentPatient != null && App.Data.CurrentPatient.NationalId == id)
+        {
+            MessageBox.Show("المريض عند الطبيب الآن. أنهِ الكشف أولًا.");
+            return;
+        }
+
+        MessageBoxResult answer = MessageBox.Show(
+            "هيتم حذف المريض ومواعيده وسجل زياراته. هل أنت متأكد؟",
+            "تأكيد الحذف",
+            MessageBoxButton.YesNo);
+
+        if (answer != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        App.Patients.DeletePatient(id);
+
+        // نمسح بيانات المريض من باقي القوائم (من الآخر للأول عشان الحذف ميبوظش الترتيب)
+        for (int i = App.Data.Appointments.Count - 1; i >= 0; i--)
+        {
+            if (App.Data.Appointments[i].NationalId == id)
+            {
+                App.Data.Appointments.RemoveAt(i);
+            }
+        }
+
+        for (int i = App.Data.Visits.Count - 1; i >= 0; i--)
+        {
+            if (App.Data.Visits[i].NationalId == id)
+            {
+                App.Data.Visits.RemoveAt(i);
+            }
+        }
+
+        App.WaitingRoom.RemovePatientFromQueue(id);
+
         App.Save();
         ClearBoxes();
     }

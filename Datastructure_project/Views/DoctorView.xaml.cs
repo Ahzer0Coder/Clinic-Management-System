@@ -6,12 +6,11 @@ namespace Datastructure_project.Views;
 
 public partial class DoctorView : UserControl
 {
-    private QueueEntry? currentPatient;
-
     public DoctorView()
     {
         InitializeComponent();
         ShowQueueInformation();
+        ShowCurrentPatient();
     }
 
     private void ShowQueueInformation()
@@ -25,13 +24,31 @@ public partial class DoctorView : UserControl
         else
         {
             QueueEntry nextPatient = queue[0];
-            QueueInfoText.Text = "عدد المرضى في الانتظار: " + queue.Count + " - التالي: " + nextPatient.PatientName +" (" + nextPatient.Priority + ")";
+            QueueInfoText.Text = "عدد المرضى في الانتظار: " + queue.Count + " - التالي: " + nextPatient.PatientName + " (" + nextPatient.Priority + ")";
         }
+    }
+
+    private void ShowCurrentPatient()
+    {
+        QueueEntry? patient = App.Data.CurrentPatient;
+
+        if (patient == null)
+        {
+            CurrentPatientText.Text = "لا يوجد مريض مستدعى";
+            CurrentPatientDetails.Text = "استدعِ المريض التالي من الطابور الذكي.";
+            HistoryTitle.Text = "سجل زيارات المريض";
+            HistoryGrid.ItemsSource = new List<Visit>();
+            return;
+        }
+
+        CurrentPatientText.Text = patient.PatientName;
+        CurrentPatientDetails.Text = "الرقم القومي: " + patient.NationalId + " - الأولوية: " + patient.Priority;
+        ShowPatientVisits(patient);
     }
 
     private void CallNext_Click(object sender, RoutedEventArgs e)
     {
-        if (currentPatient != null)
+        if (App.Data.CurrentPatient != null)
         {
             MessageBox.Show("احفظ كشف المريض الحالي أولًا.");
             return;
@@ -45,12 +62,9 @@ public partial class DoctorView : UserControl
             return;
         }
 
-        currentPatient = nextPatient;
-        CurrentPatientText.Text = nextPatient.PatientName;
-        CurrentPatientDetails.Text = "الرقم القومي: " + nextPatient.NationalId +
-                                     " - الأولوية: " + nextPatient.Priority;
-        ShowPatientVisits(nextPatient);
+        App.Data.CurrentPatient = nextPatient;
         App.Save();
+        ShowCurrentPatient();
         ShowQueueInformation();
     }
 
@@ -74,7 +88,9 @@ public partial class DoctorView : UserControl
 
     private void SaveVisit_Click(object sender, RoutedEventArgs e)
     {
-        if (currentPatient == null)
+        QueueEntry? patient = App.Data.CurrentPatient;
+
+        if (patient == null)
         {
             MessageBox.Show("استدعِ المريض التالي من الطابور أولًا.");
             return;
@@ -87,20 +103,18 @@ public partial class DoctorView : UserControl
         }
 
         Visit visit = new Visit();
-        visit.NationalId = currentPatient.NationalId;
+        visit.NationalId = patient.NationalId;
         visit.Date = DateTime.Now;
         visit.Diagnosis = DiagnosisBox.Text.Trim();
         visit.Treatment = TreatmentBox.Text.Trim();
 
         App.Data.Visits.Add(visit);
+        App.Data.CurrentPatient = null;
         App.Save();
+
         DiagnosisBox.Clear();
         TreatmentBox.Clear();
-        currentPatient = null;
-        CurrentPatientText.Text = "لا يوجد مريض مستدعى";
-        CurrentPatientDetails.Text = "استدعِ المريض التالي من الطابور الذكي.";
-        HistoryTitle.Text = "سجل زيارات المريض";
-        HistoryGrid.ItemsSource = new List<Visit>();
+        ShowCurrentPatient();
         ShowQueueInformation();
         MessageBox.Show("تم حفظ الزيارة.");
     }

@@ -17,11 +17,6 @@
                 <StackPanel>
                     <TextBlock Text="المريض (الرقم القومي)" Style="{StaticResource FieldLabel}" Margin="0,4,0,6"/>
                     <TextBox x:Name="PatientIdBox"/>
-                    <TextBlock Text="الطبيب" Style="{StaticResource FieldLabel}"/>
-                    <ComboBox x:Name="DoctorBox" SelectedIndex="0">
-                        <ComboBoxItem Content="د. أحمد سمير"/>
-                        <ComboBoxItem Content="د. منى فؤاد"/>
-                    </ComboBox>
                     <UniformGrid Rows="1">
                         <StackPanel Margin="0,0,6,0">
                             <TextBlock Text="التاريخ" Style="{StaticResource FieldLabel}"/>
@@ -59,11 +54,10 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" x:Name="ApptGrid" Grid.Row="1">
+                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" x:Name="ApptGrid" Grid.Row="0" SelectionChanged="ApptGrid_SelectionChanged">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="الوقت" Binding="{Binding Time}" Width="90"/>
                         <DataGridTextColumn Header="المريض" Binding="{Binding Patient}" Width="*"/>
-                        <DataGridTextColumn Header="الطبيب" Binding="{Binding Doctor}" Width="1.2*"/>
                         <DataGridTemplateColumn Header="الأولوية" CellTemplate="{StaticResource PriorityCell}" Width="120"/>
                     </DataGrid.Columns>
                 </DataGrid>

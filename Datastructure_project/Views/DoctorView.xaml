@@ -15,7 +15,7 @@
                 <Border Background="{StaticResource ClinicTealPale}" CornerRadius="8" Padding="10" Margin="0,16,0,0">
                     <TextBlock x:Name="QueueInfoText" Text="لا يوجد مرضى في الانتظار." Foreground="{StaticResource ClinicTeal}" TextWrapping="Wrap"/>
                 </Border>
-                <Button Content="استدعاء التالي من Smart Queue" Click="CallNext_Click" Style="{StaticResource PrimaryButton}" Margin="0,16,0,0"/>
+                <Button Content="استدعاء التالي " Click="CallNext_Click" Style="{StaticResource PrimaryButton}" Margin="0,16,0,0"/>
             </StackPanel>
         </Border>
 
