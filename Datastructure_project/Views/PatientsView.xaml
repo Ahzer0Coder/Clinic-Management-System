@@ -26,8 +26,8 @@
                 </UniformGrid>
                 <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
                     <Button x:Name="SaveButton" Click="Save_Click" Content="حفظ" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
-                    <Button x:Name="ADDNewButton" Content="جديد" Style="{StaticResource OutlineButton}" Margin="0,0,8,0"/>
-                    <Button x:Name="DeleteButton" Content="حذف" Style="{StaticResource DangerButton}"/>
+                    <Button x:Name="ADDNewButton" Content="جديد" Click="New_Click" Style="{StaticResource OutlineButton}" Margin="0,0,8,0"/>
+                    <Button x:Name="DeleteButton" Content="حذف" Click="Delete_Click" Style="{StaticResource DangerButton}"/>
                 </StackPanel>
             </StackPanel>
         </Border>
@@ -45,16 +45,15 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged"/>
-                    <Button Grid.Column="1" Content="بحث" Style="{StaticResource OutlineButton}" Margin="8,0,0,0"/>
+                    <Button Grid.Column="1" Content="بحث" Click="Search_Click" Style="{StaticResource OutlineButton}" Margin="8,0,0,0"/>
                 </Grid>
-                <DataGrid x:Name="PatientsGrid" Grid.Row="2">
-              <!--      <DataGrid.Columns>
-                        <DataGridTextColumn x:Name="NationalIdColumn" Header="الرقم القومي" Binding="{Binding NationalId}" Width="1.3*"/>
-                        <DataGridTextColumn x:Name="NameColumn" Header="الاسم" Binding="{Binding Name}" Width="1.5*"/>
-                        <DataGridTextColumn x:Name="AgeColumn" Header="السن" Binding="{Binding Age}" Width="70"/>
-                        <DataGridTextColumn x:Name="PhoneColumn" Header="الهاتف" Binding="{Binding Phone}" Width="1.2*"/>
-                        <DataGridTextColumn x:Name="VisitsColumn" Header="الزيارات" Binding="{Binding Visits}" Width="80"/>
-                    </DataGrid.Columns> -->
+                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" x:Name="PatientsGrid" Grid.Row="2">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="الرقم القومي" Binding="{Binding NationalId}" Width="1.3*"/>
+                        <DataGridTextColumn Header="الاسم" Binding="{Binding Name}" Width="1.5*"/>
+                        <DataGridTextColumn Header="السن" Binding="{Binding Age}" Width="70"/>
+                        <DataGridTextColumn Header="الهاتف" Binding="{Binding Phone}" Width="1.2*"/>
+                    </DataGrid.Columns>
                 </DataGrid>
             </Grid>
         </Border>

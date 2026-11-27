@@ -16,39 +16,39 @@
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Text="المريض (الرقم القومي)" Style="{StaticResource FieldLabel}" Margin="0,4,0,6"/>
-                    <TextBox Text="301052298877"/>
+                    <TextBox x:Name="PatientIdBox"/>
                     <TextBlock Text="الطبيب" Style="{StaticResource FieldLabel}"/>
-                    <ComboBox SelectedIndex="0">
+                    <ComboBox x:Name="DoctorBox" SelectedIndex="0">
                         <ComboBoxItem Content="د. أحمد سمير"/>
                         <ComboBoxItem Content="د. منى فؤاد"/>
                     </ComboBox>
                     <UniformGrid Rows="1">
                         <StackPanel Margin="0,0,6,0">
                             <TextBlock Text="التاريخ" Style="{StaticResource FieldLabel}"/>
-                            <DatePicker SelectedDate="2026-11-16"/>
+                            <DatePicker x:Name="DateBox"/>
                         </StackPanel>
                         <StackPanel Margin="6,0,0,0">
                             <TextBlock Text="الوقت" Style="{StaticResource FieldLabel}"/>
-                            <TextBox Text="11:30"/>
+                            <TextBox x:Name="TimeBox" Text="11:30"/>
                         </StackPanel>
                     </UniformGrid>
                     <TextBlock Text="الأولوية" Style="{StaticResource FieldLabel}"/>
-                    <ComboBox SelectedIndex="1">
+                    <ComboBox x:Name="PriorityBox" SelectedIndex="0">
                         <ComboBoxItem Content="عادي"/>
                         <ComboBoxItem Content="محجوز"/>
                         <ComboBoxItem Content="طارئ"/>
                     </ComboBox>
                     <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-                        <Button Content="حجز" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
-                        <Button Content="تعديل" Style="{StaticResource OutlineButton}" Margin="0,0,8,0"/>
-                        <Button Content="إلغاء" Style="{StaticResource DangerButton}"/>
+                        <Button Content="حجز" Click="Book_Click" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0"/>
+                        <Button Content="تعديل" Click="Update_Click" Style="{StaticResource OutlineButton}" Margin="0,0,8,0"/>
+                        <Button Content="إلغاء" Click="Cancel_Click" Style="{StaticResource DangerButton}"/>
                     </StackPanel>
                 </StackPanel>
             </Border>
             <Border Grid.Row="1" Background="{StaticResource Chip}" CornerRadius="14" Padding="18" Margin="0,16,0,0">
                 <StackPanel>
-                    <TextBlock Text="أقرب موعد متاح (FindNextAvailable)" Foreground="{StaticResource Muted}" FontSize="13"/>
-                    <TextBlock Text="11:30" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Primary}" Margin="0,8,0,0"/>
+                    <TextBlock Text="عدد المواعيد المسجلة" Foreground="{StaticResource Muted}" FontSize="13"/>
+                    <TextBlock x:Name="AppointmentCountText" Text="0" FontSize="30" FontWeight="Bold" Foreground="{StaticResource Primary}" Margin="0,8,0,0"/>
                 </StackPanel>
             </Border>
         </Grid>
@@ -56,11 +56,10 @@
         <Border Grid.Column="1" Style="{StaticResource Card}" Margin="9,0,0,0">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <DataGrid x:Name="ApptGrid" Grid.Row="1">
+                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" x:Name="ApptGrid" Grid.Row="1">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="الوقت" Binding="{Binding Time}" Width="90"/>
                         <DataGridTextColumn Header="المريض" Binding="{Binding Patient}" Width="*"/>
@@ -68,13 +67,6 @@
                         <DataGridTemplateColumn Header="الأولوية" CellTemplate="{StaticResource PriorityCell}" Width="120"/>
                     </DataGrid.Columns>
                 </DataGrid>
-                <Grid Grid.Row="2" Margin="0,14,0,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Button Content="تراجع عن آخر عملية" Style="{StaticResource OutlineButton}"/>
-                </Grid>
             </Grid>
         </Border>
     </Grid>
