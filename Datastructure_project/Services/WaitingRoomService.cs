@@ -57,10 +57,12 @@ public class WaitingRoomService
     {
         QueueEntry? nextPatient = smartQueue.RemoveMin();
 
-        if (nextPatient != null)
+        if (nextPatient == null)
         {
-            waitingQueue.Remove(nextPatient);
+            return null;
         }
+
+        waitingQueue.Remove(nextPatient);
 
         return nextPatient;
     }
