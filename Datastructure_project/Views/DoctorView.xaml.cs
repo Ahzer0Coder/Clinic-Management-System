@@ -28,7 +28,6 @@ public partial class DoctorView : UserControl
         }
     }
 
-    // بتعرض المريض الحالي (المحفوظ في App.Data) أو الرسالة الفاضية لو مفيش
     private void ShowCurrentPatient()
     {
         QueueEntry? patient = App.Data.CurrentPatient;
@@ -36,14 +35,12 @@ public partial class DoctorView : UserControl
         if (patient == null)
         {
             CurrentPatientText.Text = "لا يوجد مريض مستدعى";
-           //CurrentPatientDetails.Text = "استدعِ المريض التالي ";
             HistoryTitle.Text = "سجل زيارات المريض";
             HistoryGrid.ItemsSource = new List<Visit>();
             return;
         }
 
         CurrentPatientText.Text = patient.PatientName;
-       // CurrentPatientDetails.Text = "الرقم القومي: " + patient.NationalId + " - الأولوية: " + patient.Priority;
         ShowPatientVisits(patient);
     }
 
