@@ -35,7 +35,6 @@ public class WaitingRoomService
         return true;
     }
 
-    // ترتيب الانتظار للعرض فقط (بنعمل heap مؤقت عشان الـ heap الأساسي ميتأثرش)
     public List<QueueEntry> GetQueueInOrder()
     {
         MinHeap tempQueue = CreateSmartQueue();
@@ -74,7 +73,6 @@ public class WaitingRoomService
             {
                 waitingQueue.RemoveAt(i);
 
-                // الحذف من النص مش بيتعمل في الـ heap، فبنبنيه من جديد
                 smartQueue = CreateSmartQueue();
                 return;
             }
