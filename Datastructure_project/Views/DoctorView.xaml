@@ -11,7 +11,6 @@
             <StackPanel>
                 <TextBlock Text="المريض الحالي" Style="{StaticResource ClinicCardTitle}" Margin="0,0,0,12"/>
                 <TextBlock x:Name="CurrentPatientText" Text="لا يوجد مريض مستدعى" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
-                <TextBlock x:Name="CurrentPatientDetails" Text="استدعِ المريض التالي من الطابور الذكي." Style="{StaticResource FieldLabel}" Margin="0,8,0,0" TextWrapping="Wrap"/>
                 <Border Background="{StaticResource ClinicTealPale}" CornerRadius="8" Padding="10" Margin="0,16,0,0">
                     <TextBlock x:Name="QueueInfoText" Text="لا يوجد مرضى في الانتظار." Foreground="{StaticResource ClinicTeal}" TextWrapping="Wrap"/>
                 </Border>

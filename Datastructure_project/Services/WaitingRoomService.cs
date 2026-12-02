@@ -58,10 +58,12 @@ public class WaitingRoomService
     {
         QueueEntry? nextPatient = smartQueue.RemoveMin();
 
-        if (nextPatient != null)
+        if (nextPatient == null)
         {
-            waitingQueue.Remove(nextPatient);
+            return null;
         }
+
+        waitingQueue.Remove(nextPatient);
 
         return nextPatient;
     }
@@ -74,7 +76,6 @@ public class WaitingRoomService
             {
                 waitingQueue.RemoveAt(i);
 
-                // الحذف من النص مش بيتعمل في الـ heap، فبنبنيه من جديد
                 smartQueue = CreateSmartQueue();
                 return;
             }
