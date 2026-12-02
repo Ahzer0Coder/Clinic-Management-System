@@ -29,7 +29,6 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     <TextBlock Text="عدد الزيارات يوميًا" FontSize="17" FontWeight="Bold" Margin="0,0,0,12"/>
-                    <!-- الأعمدة بتتبنى في الكود وبتتمدد بنسب -->
                     <UniformGrid x:Name="ChartHost" Grid.Row="1" Rows="1"/>
                 </Grid>
             </Border>
@@ -52,8 +51,5 @@
             </Border>
         </Grid>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,16,0,0">
-            <Button Content="تحديث" Click="Refresh_Click" Style="{StaticResource PrimaryButton}"/>
-        </StackPanel>
     </Grid>
 </UserControl>

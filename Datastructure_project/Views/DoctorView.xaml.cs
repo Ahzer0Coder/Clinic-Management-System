@@ -35,14 +35,12 @@ public partial class DoctorView : UserControl
         if (patient == null)
         {
             CurrentPatientText.Text = "لا يوجد مريض مستدعى";
-            CurrentPatientDetails.Text = "استدعِ المريض التالي من الطابور الذكي.";
             HistoryTitle.Text = "سجل زيارات المريض";
             HistoryGrid.ItemsSource = new List<Visit>();
             return;
         }
 
         CurrentPatientText.Text = patient.PatientName;
-        CurrentPatientDetails.Text = "الرقم القومي: " + patient.NationalId + " - الأولوية: " + patient.Priority;
         ShowPatientVisits(patient);
     }
 

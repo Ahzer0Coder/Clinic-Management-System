@@ -4,6 +4,8 @@ using Datastructure_project.Models;
 
 namespace Datastructure_project.Services;
 
+// الحفظ في ملفات نصية عادية. كل سطر = سجل واحد، والحقول بينها علامة |
+// مثال سطر في patients.txt:  29801011234567|أحمد علي|25|01012345678
 public class StorageService
 {
     private string folder = "";
