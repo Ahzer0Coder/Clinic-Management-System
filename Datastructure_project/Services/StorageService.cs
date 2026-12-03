@@ -8,199 +8,117 @@ namespace Datastructure_project.Services;
 // مثال سطر في patients.txt:  29801011234567|أحمد علي|25|01012345678
 public class StorageService
 {
-    // الملفات بتتحفظ في AppData عشان متتمسحش لما تعمل Build
-    private string folder = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ClinicSystem");
+    private string folder = "";
 
-    // شكل التاريخ في الملف
     private string dateFormat = "yyyy-MM-dd HH:mm:ss";
 
-    // ---------------------------------------------------------------
-    //                           القراءة
-    // ---------------------------------------------------------------
+    public StorageService()
+    {
+        folder = FindDataFolder();
+    }
 
+    private string FindDataFolder()
+    {
+        DirectoryInfo? current = new DirectoryInfo(AppContext.BaseDirectory);
+
+        while (current != null)
+        {
+            if (File.Exists(Path.Combine(current.FullName, "Datastructure_project.csproj")))
+            {
+                return Path.Combine(current.FullName, "DATA");
+            }
+
+            current = current.Parent;
+        }
+
+        return Path.Combine(AppContext.BaseDirectory, "DATA");
+    }
     public ClinicData Load()
     {
         ClinicData data = new ClinicData();
 
-        LoadPatients(data);
-        LoadAppointments(data);
-        LoadVisits(data);
-        LoadQueue(data);
-        LoadCurrentPatient(data);
+        foreach (string line in ReadLines("patients.txt"))
+        {
+            string[] f = line.Split('|');
+            if (f.Length != 4) continue;
+
+            Patient patient = new Patient();
+            patient.NationalId = Restore(f[0]);
+            patient.Name = Restore(f[1]);
+            patient.Age = int.Parse(f[2]);
+            patient.Phone = Restore(f[3]);
+            data.Patients.Add(patient);
+        }
+
+        foreach (string line in ReadLines("appointments.txt"))
+        {
+            string[] f = line.Split('|');
+            if (f.Length != 7) continue;
+
+            Appointment appointment = new Appointment();
+            appointment.Id = f[0];
+            appointment.NationalId = Restore(f[1]);
+            appointment.Patient = Restore(f[2]);
+            appointment.Doctor = Restore(f[3]);
+            appointment.Date = ReadDate(f[4]);
+            appointment.Time = f[5];
+            appointment.Priority = (Priority)int.Parse(f[6]);
+            data.Appointments.Add(appointment);
+        }
+
+        foreach (string line in ReadLines("visits.txt"))
+        {
+            string[] f = line.Split('|');
+            if (f.Length != 4) continue;
+
+            Visit visit = new Visit();
+            visit.NationalId = Restore(f[0]);
+            visit.Date = ReadDate(f[1]);
+            visit.Diagnosis = Restore(f[2]);
+            visit.Treatment = Restore(f[3]);
+            data.Visits.Add(visit);
+        }
+
+        foreach (string line in ReadLines("queue.txt"))
+        {
+            string[] f = line.Split('|');
+            if (f.Length != 4) continue;
+
+            data.WaitingQueue.Add(ReadQueueEntry(f));
+        }
+
+        foreach (string line in ReadLines("current.txt"))
+        {
+            string[] f = line.Split('|');
+            if (f.Length != 4) continue;
+
+            data.CurrentPatient = ReadQueueEntry(f);
+        }
 
         return data;
     }
 
-    private void LoadPatients(ClinicData data)
-    {
-        List<string[]> rows = ReadRows("patients.txt", 4);
-
-        for (int i = 0; i < rows.Count; i++)
-        {
-            try
-            {
-                string[] row = rows[i];
-
-                Patient patient = new Patient();
-                patient.NationalId = Restore(row[0]);
-                patient.Name = Restore(row[1]);
-                patient.Age = int.Parse(row[2]);
-                patient.Phone = Restore(row[3]);
-                data.Patients.Add(patient);
-            }
-            catch
-            {
-                BackupFile("patients.txt");
-            }
-        }
-    }
-
-    private void LoadAppointments(ClinicData data)
-    {
-        List<string[]> rows = ReadRows("appointments.txt", 7);
-
-        for (int i = 0; i < rows.Count; i++)
-        {
-            try
-            {
-                string[] row = rows[i];
-
-                Appointment appointment = new Appointment();
-                appointment.Id = row[0];
-                appointment.NationalId = Restore(row[1]);
-                appointment.Patient = Restore(row[2]);
-                appointment.Doctor = Restore(row[3]);
-                appointment.Date = ReadDate(row[4]);
-                appointment.Time = row[5];
-                appointment.Priority = (Priority)int.Parse(row[6]);
-                data.Appointments.Add(appointment);
-            }
-            catch
-            {
-                BackupFile("appointments.txt");
-            }
-        }
-    }
-
-    private void LoadVisits(ClinicData data)
-    {
-        List<string[]> rows = ReadRows("visits.txt", 4);
-
-        for (int i = 0; i < rows.Count; i++)
-        {
-            try
-            {
-                string[] row = rows[i];
-
-                Visit visit = new Visit();
-                visit.NationalId = Restore(row[0]);
-                visit.Date = ReadDate(row[1]);
-                visit.Diagnosis = Restore(row[2]);
-                visit.Treatment = Restore(row[3]);
-                data.Visits.Add(visit);
-            }
-            catch
-            {
-                BackupFile("visits.txt");
-            }
-        }
-    }
-
-    private void LoadQueue(ClinicData data)
-    {
-        List<string[]> rows = ReadRows("queue.txt", 4);
-
-        for (int i = 0; i < rows.Count; i++)
-        {
-            try
-            {
-                data.WaitingQueue.Add(ReadQueueEntry(rows[i]));
-            }
-            catch
-            {
-                BackupFile("queue.txt");
-            }
-        }
-    }
-
-    // المريض اللي عند الدكتور (سطر واحد أو ملف فاضي)
-    private void LoadCurrentPatient(ClinicData data)
-    {
-        List<string[]> rows = ReadRows("current.txt", 4);
-
-        if (rows.Count > 0)
-        {
-            try
-            {
-                data.CurrentPatient = ReadQueueEntry(rows[0]);
-            }
-            catch
-            {
-                BackupFile("current.txt");
-            }
-        }
-    }
-
-    private QueueEntry ReadQueueEntry(string[] row)
+    private QueueEntry ReadQueueEntry(string[] f)
     {
         QueueEntry entry = new QueueEntry();
-        entry.NationalId = Restore(row[0]);
-        entry.PatientName = Restore(row[1]);
-        entry.Priority = (Priority)int.Parse(row[2]);
-        entry.ArrivalTime = ReadDate(row[3]);
+        entry.NationalId = Restore(f[0]);
+        entry.PatientName = Restore(f[1]);
+        entry.Priority = (Priority)int.Parse(f[2]);
+        entry.ArrivalTime = ReadDate(f[3]);
         return entry;
     }
 
-    // بتقرا ملف وتقسم كل سطر على |  (والسطر اللي عدد حقوله غلط بيتتجاهل)
-    private List<string[]> ReadRows(string fileName, int columnCount)
+    private string[] ReadLines(string fileName)
     {
-        List<string[]> rows = new List<string[]>();
-        string filePath = Path.Combine(folder, fileName);
+        string path = Path.Combine(folder, fileName);
 
-        if (!File.Exists(filePath))
+        if (!File.Exists(path))
         {
-            return rows;
+            return new string[0];
         }
 
-        string[] lines = File.ReadAllLines(filePath);
-
-        for (int i = 0; i < lines.Length; i++)
-        {
-            if (lines[i].Trim() == "")
-            {
-                continue;
-            }
-
-            string[] parts = lines[i].Split('|');
-
-            if (parts.Length == columnCount)
-            {
-                rows.Add(parts);
-            }
-            else
-            {
-                BackupFile(fileName);
-            }
-        }
-
-        return rows;
+        return File.ReadAllLines(path);
     }
-
-    // لو لقينا سطر بايظ، بنحتفظ بنسخة من الملف قبل ما البرنامج يكتب فوقه
-    private void BackupFile(string fileName)
-    {
-        string filePath = Path.Combine(folder, fileName);
-
-        if (File.Exists(filePath))
-        {
-            File.Copy(filePath, filePath + ".broken", true);
-        }
-    }
-
-    // ---------------------------------------------------------------
-    //                            الكتابة
-    // ---------------------------------------------------------------
 
     public void Save(ClinicData data)
     {
@@ -208,43 +126,40 @@ public class StorageService
 
         List<string> lines = new List<string>();
 
-        for (int i = 0; i < data.Patients.Count; i++)
+        foreach (Patient p in data.Patients)
         {
-            Patient p = data.Patients[i];
             lines.Add(Clean(p.NationalId) + "|" + Clean(p.Name) + "|" + p.Age + "|" + Clean(p.Phone));
         }
-        SaveLines("patients.txt", lines);
+        WriteLines("patients.txt", lines);
 
         lines = new List<string>();
-        for (int i = 0; i < data.Appointments.Count; i++)
+        foreach (Appointment a in data.Appointments)
         {
-            Appointment a = data.Appointments[i];
             lines.Add(a.Id + "|" + Clean(a.NationalId) + "|" + Clean(a.Patient) + "|" + Clean(a.Doctor) + "|"
                       + WriteDate(a.Date) + "|" + a.Time + "|" + (int)a.Priority);
         }
-        SaveLines("appointments.txt", lines);
+        WriteLines("appointments.txt", lines);
 
         lines = new List<string>();
-        for (int i = 0; i < data.Visits.Count; i++)
+        foreach (Visit v in data.Visits)
         {
-            Visit v = data.Visits[i];
             lines.Add(Clean(v.NationalId) + "|" + WriteDate(v.Date) + "|" + Clean(v.Diagnosis) + "|" + Clean(v.Treatment));
         }
-        SaveLines("visits.txt", lines);
+        WriteLines("visits.txt", lines);
 
         lines = new List<string>();
-        for (int i = 0; i < data.WaitingQueue.Count; i++)
+        foreach (QueueEntry entry in data.WaitingQueue)
         {
-            lines.Add(QueueEntryToLine(data.WaitingQueue[i]));
+            lines.Add(QueueEntryToLine(entry));
         }
-        SaveLines("queue.txt", lines);
+        WriteLines("queue.txt", lines);
 
         lines = new List<string>();
         if (data.CurrentPatient != null)
         {
             lines.Add(QueueEntryToLine(data.CurrentPatient));
         }
-        SaveLines("current.txt", lines);
+        WriteLines("current.txt", lines);
     }
 
     private string QueueEntryToLine(QueueEntry entry)
@@ -252,20 +167,10 @@ public class StorageService
         return Clean(entry.NationalId) + "|" + Clean(entry.PatientName) + "|" + (int)entry.Priority + "|" + WriteDate(entry.ArrivalTime);
     }
 
-    // بنكتب في ملف مؤقت الأول، وبعدين ننسخه مكان الأصلي (عشان الملف الأصلي ميبوظش لو حصل خطأ)
-    private void SaveLines(string fileName, List<string> lines)
+    private void WriteLines(string fileName, List<string> lines)
     {
-        string filePath = Path.Combine(folder, fileName);
-        string tempPath = filePath + ".tmp";
-
-        File.WriteAllLines(tempPath, lines);
-        File.Copy(tempPath, filePath, true);
-        File.Delete(tempPath);
+        File.WriteAllLines(Path.Combine(folder, fileName), lines);
     }
-
-    // ---------------------------------------------------------------
-    //                        دوال مساعدة
-    // ---------------------------------------------------------------
 
     private string WriteDate(DateTime date)
     {
@@ -277,8 +182,6 @@ public class StorageService
         return DateTime.ParseExact(text, dateFormat, CultureInfo.InvariantCulture);
     }
 
-    // الكلام الحر (زي التشخيص) ممكن يحتوي | أو سطر جديد وده هيبوظ الملف،
-    // فبنبدلهم برموز قبل الحفظ ونرجعهم بعد القراءة
     private string Clean(string text)
     {
         text = text.Replace("\r\n", "[nl]");
@@ -301,7 +204,5 @@ public class ClinicData
     public List<Appointment> Appointments { get; set; } = new List<Appointment>();
     public List<Visit> Visits { get; set; } = new List<Visit>();
     public List<QueueEntry> WaitingQueue { get; set; } = new List<QueueEntry>();
-
-    // المريض اللي عند الدكتور دلوقتي (بيتحفظ عشان ميضيعش لو قفلت البرنامج)
     public QueueEntry? CurrentPatient { get; set; }
 }

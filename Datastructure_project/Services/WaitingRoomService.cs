@@ -35,6 +35,7 @@ public class WaitingRoomService
         return true;
     }
 
+    // ترتيب الانتظار للعرض فقط (بنعمل heap مؤقت عشان الـ heap الأساسي ميتأثرش)
     public List<QueueEntry> GetQueueInOrder()
     {
         MinHeap tempQueue = CreateSmartQueue();
