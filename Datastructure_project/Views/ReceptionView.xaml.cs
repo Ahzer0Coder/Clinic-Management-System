@@ -1,4 +1,4 @@
-using Datastructure_project.Models;
+﻿using Datastructure_project.Models;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -91,7 +91,6 @@ public partial class ReceptionView : UserControl
             return;
         }
 
-        App.Save();
         RefreshReception();
     }
 
@@ -106,7 +105,6 @@ public partial class ReceptionView : UserControl
         }
 
         App.WaitingRoom.RemovePatientFromQueue(entry.NationalId);
-        App.Save();
         RefreshReception();
     }
 }

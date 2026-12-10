@@ -1,4 +1,4 @@
-using Datastructure_project.Models;
+﻿using Datastructure_project.Models;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -84,7 +84,6 @@ public partial class PatientsView : UserControl
 
         if (App.Patients.AddPatient(patient))
         {
-            App.Save();
             ClearBoxes();
         }
         else
@@ -147,7 +146,6 @@ public partial class PatientsView : UserControl
 
         App.WaitingRoom.RemovePatientFromQueue(id);
 
-        App.Save();
         ClearBoxes();
     }
 
