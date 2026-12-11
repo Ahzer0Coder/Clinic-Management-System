@@ -1,8 +1,7 @@
-<UserControl
+<UserControl x:Class="Datastructure_project.Views.PatientsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:c="clr-namespace:Datastructure_project.Controls" xmlns:av="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="av" x:Class="Datastructure_project.Views.PatientsView"
-             av:DesignHeight="435" av:DesignWidth="655">
+             xmlns:c="clr-namespace:Datastructure_project.Controls">
     <Grid Margin="18">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" MinWidth="320"/>
