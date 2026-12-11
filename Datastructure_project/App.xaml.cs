@@ -6,7 +6,7 @@ namespace Datastructure_project;
 
 public partial class App : Application
 {
-    public static ClinicData Data = new ClinicData();
+    public static Services.ClinicData Data = new Services.ClinicData();
     public static PatientService Patients = new PatientService(Data.Patients);
     public static AppointmentService Appointments = new AppointmentService(Data.Appointments);
     public static WaitingRoomService WaitingRoom = new WaitingRoomService(Data.WaitingQueue);
