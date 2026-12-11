@@ -1,4 +1,5 @@
 ﻿using Datastructure_project.Models;
+using Datastructure_project.Services;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -61,6 +62,7 @@ public partial class DoctorView : UserControl
         }
 
         App.Data.CurrentPatient = nextPatient;
+        FileService.SaveData(App.Data);
         ShowCurrentPatient();
         ShowQueueInformation();
     }
@@ -107,6 +109,7 @@ public partial class DoctorView : UserControl
 
         App.Data.Visits.Add(visit);
         App.Data.CurrentPatient = null;
+        FileService.SaveData(App.Data);
 
         DiagnosisBox.Clear();
         TreatmentBox.Clear();

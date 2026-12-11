@@ -1,4 +1,5 @@
 ﻿using Datastructure_project.Models;
+using Datastructure_project.Services;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -31,6 +32,7 @@ public partial class PatientsView : UserControl
         PatientsGrid.ItemsSource = shownPatients;
     }
 
+    // بترجع true لو النص كله أرقام
     private bool OnlyDigits(string text)
     {
         for (int i = 0; i < text.Length; i++)
@@ -50,6 +52,7 @@ public partial class PatientsView : UserControl
         string phone = PhoneBox.Text.Trim();
         int age;
 
+        // الرقم القومي المصري 14 رقم (غيّر الرقم 14 لو محتاج)
         if (nationalId.Length != 14 || !OnlyDigits(nationalId))
         {
             MessageBox.Show("الرقم القومي لازم يكون 14 رقم.");
@@ -62,9 +65,9 @@ public partial class PatientsView : UserControl
             return;
         }
 
-        if (!int.TryParse(AgeBox.Text, out age) || age < 1 || age > 100)
+        if (!int.TryParse(AgeBox.Text, out age) || age < 1 || age > 120)
         {
-            MessageBox.Show("اكتب السن بشكل صحيح (من 1 إلى 100).");
+            MessageBox.Show("اكتب السن بشكل صحيح (من 1 إلى 120).");
             return;
         }
 
@@ -82,6 +85,7 @@ public partial class PatientsView : UserControl
 
         if (App.Patients.AddPatient(patient))
         {
+            FileService.SaveData(App.Data);
             ClearBoxes();
         }
         else
@@ -101,7 +105,7 @@ public partial class PatientsView : UserControl
 
         if (patient == null)
         {
-            MessageBox.Show("اختر مريضًا من الجدول.");
+            MessageBox.Show("اختر مريضًا من الجدول أو اكتب رقمه القومي.");
             return;
         }
 
@@ -125,6 +129,7 @@ public partial class PatientsView : UserControl
 
         App.Patients.DeletePatient(id);
 
+        // نمسح بيانات المريض من باقي القوائم (من الآخر للأول عشان الحذف ميبوظش الترتيب)
         for (int i = App.Data.Appointments.Count - 1; i >= 0; i--)
         {
             if (App.Data.Appointments[i].NationalId == id)
@@ -142,6 +147,7 @@ public partial class PatientsView : UserControl
         }
 
         App.WaitingRoom.RemovePatientFromQueue(id);
+        FileService.SaveData(App.Data);
 
         ClearBoxes();
     }
@@ -160,6 +166,7 @@ public partial class PatientsView : UserControl
     {
         ClearBoxes();
     }
+
     private void ClearBoxes()
     {
         NationalIdBox.Clear();

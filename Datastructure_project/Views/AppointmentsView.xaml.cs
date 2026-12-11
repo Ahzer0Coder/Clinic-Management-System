@@ -1,4 +1,5 @@
 ﻿using Datastructure_project.Models;
+using Datastructure_project.Services;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -113,6 +114,7 @@ public partial class AppointmentsView : UserControl
             return;
         }
 
+        FileService.SaveData(App.Data);
         ShowAppointments();
     }
 
@@ -139,6 +141,7 @@ public partial class AppointmentsView : UserControl
             return;
         }
 
+        FileService.SaveData(App.Data);
         ShowAppointments();
     }
 
@@ -153,6 +156,7 @@ public partial class AppointmentsView : UserControl
         }
 
         App.Appointments.DeleteAppointment(appointment.Id);
+        FileService.SaveData(App.Data);
         ShowAppointments();
     }
 }
